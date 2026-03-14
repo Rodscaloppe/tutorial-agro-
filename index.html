@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tutorial: Sensoriamento Remoto e o Sistema Terra na Agricultura</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --earth: #2d5016;
+  --earth-light: #4a7c28;
+  --sky: #1a3a5c;
+  --sky-light: #2b5f8e;
+  --water: #1e6fa0;
+  --water-light: #3a9fd4;
+  --sun: #e8a317;
+  --sun-glow: #f4c542;
+  --soil: #8b6914;
+  --soil-dark: #5c4510;
+  --danger: #c0392b;
+  --danger-light: #e74c3c;
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-elevated: #1c2333;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --text-dim: #6e7681;
+  --accent: #58a6ff;
+  --border: #30363d;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 17px;
+  overflow-x: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ========= HERO ========= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 20% 80%, rgba(45,80,22,0.35) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(26,58,92,0.4) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(232,163,23,0.08) 0%, transparent 60%),
+    var(--bg);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(88,166,255,0.1);
+  border: 1px solid rgba(88,166,255,0.25);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  margin-bottom: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.15;
+  max-width: 900px;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(135deg, #e6edf3 30%, var(--sun-glow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  max-width: 650px;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-icons {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-icon-item span {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+/* ========= NAV ========= */
+.toc {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,17,23,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.7rem 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  display: flex;
+  gap: 0.3rem;
+  justify-content: center;
+}
+
+.toc a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  transition: all 0.25s;
+  flex-shrink: 0;
+}
+
+.toc a:hover {
+  background: rgba(88,166,255,0.1);
+  color: var(--accent);
+}
+
+/* ========= LAYOUT ========= */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ========= HEADINGS ========= */
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+h2 .num {
+  color: var(--sun);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7em;
+  margin-right: 0.4rem;
+}
+
+h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin: 2.5rem 0 1rem;
+}
+
+.section-lead {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin-bottom: 2.5rem;
+}
+
+/* ========= CARDS ========= */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.8rem;
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(88,166,255,0.3);
+}
+
+.card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.card h4 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.15rem;
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* ========= ILLUSTRATION BOXES ========= */
+.illust-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  margin: 2.5rem 0;
+  overflow: hidden;
+}
+
+.illust-box .caption {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  margin-top: 1rem;
+  font-style: italic;
+}
+
+.illust-box svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ========= TABLE ========= */
+.table-wrap {
+  overflow-x: auto;
+  margin: 2rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead {
+  background: var(--bg-elevated);
+}
+
+th {
+  text-align: left;
+  padding: 1rem 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--border);
+}
+
+td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  vertical-align: top;
+}
+
+tr:last-child td { border-bottom: none; }
+
+tr:hover td { background: rgba(88,166,255,0.03); }
+
+td:first-child {
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ========= FORMULA ========= */
+.formula-box {
+  background: rgba(232,163,23,0.06);
+  border-left: 4px solid var(--sun);
+  padding: 1.2rem 1.5rem;
+  border-radius: 0 10px 10px 0;
+  margin: 1.5rem 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  text-align: center;
+  color: var(--sun-glow);
+  letter-spacing: 0.5px;
+}
+
+.formula-box .label {
+  display: block;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  text-align: left;
+}
+
+/* ========= INFO BOX ========= */
+.info-box {
+  display: flex;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.info-box .icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.info-box .content h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.info-box .content p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ========= STEP LIST ========= */
+.steps {
+  counter-reset: step;
+  margin: 2rem 0;
+}
+
+.step {
+  counter-increment: step;
+  position: relative;
+  padding-left: 4rem;
+  padding-bottom: 2.5rem;
+  border-left: 2px solid var(--border);
+  margin-left: 1.2rem;
+}
+
+.step::before {
+  content: counter(step);
+  position: absolute;
+  left: -1.35rem;
+  top: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--sky-light);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.step:last-child { border-left-color: transparent; padding-bottom: 0; }
+
+.step h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.step p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ========= TAGS ========= */
+.tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.tag-earth { background: rgba(45,80,22,0.3); color: #7cc242; }
+.tag-water { background: rgba(30,111,160,0.3); color: #5dbde8; }
+.tag-sun   { background: rgba(232,163,23,0.2); color: var(--sun-glow); }
+.tag-wind  { background: rgba(88,166,255,0.15); color: var(--accent); }
+.tag-danger{ background: rgba(192,57,43,0.2); color: #f87171; }
+
+/* ========= DUAL COLS ========= */
+.dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin: 2rem 0;
+}
+
+/* ========= MOBILE: 768px ========= */
+@media (max-width: 768px) {
+  body { font-size: 15px; line-height: 1.65; }
+
+  .hero { min-height: 85vh; padding: 1.5rem; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero p { font-size: 1rem; margin-top: 1rem; }
+  .hero-badge { font-size: 0.7rem; padding: 0.4rem 1rem; letter-spacing: 2px; }
+  .hero-icons { gap: 1.2rem; margin-top: 2rem; }
+  .hero-icons svg { width: 36px; height: 36px; }
+  .hero-icon-item span { font-size: 0.65rem; }
+
+  .toc {
+    justify-content: flex-start;
+    gap: 0.15rem;
+    padding: 0.5rem 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .toc a { font-size: 0.7rem; padding: 0.35rem 0.6rem; white-space: nowrap; }
+
+  .container { padding: 0 1rem; }
+  section { padding: 3rem 0; }
+
+  h2 { font-size: 1.5rem; }
+  h2 .num { font-size: 0.65em; }
+  h3 { font-size: 1.15rem; margin: 1.8rem 0 0.8rem; }
+  .section-lead { font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+  .dual { grid-template-columns: 1fr; gap: 1rem; }
+  .card-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .card { padding: 1.3rem; }
+
+  .illust-box { padding: 0.8rem; margin: 1.5rem 0; border-radius: 10px; overflow-x: auto; }
+  .illust-box svg { min-width: 500px; }
+  .illust-box .caption { font-size: 0.75rem; }
+
+  .formula-box { font-size: 0.85rem; padding: 1rem 1.2rem; overflow-x: auto; white-space: nowrap; }
+
+  .info-box { flex-direction: column; gap: 0.7rem; padding: 1.2rem; }
+
+  .table-wrap { margin: 1.5rem -1rem; border-radius: 0; border-left: none; border-right: none; }
+  table { font-size: 0.8rem; }
+  th { padding: 0.7rem 0.8rem; font-size: 0.7rem; }
+  td { padding: 0.6rem 0.8rem; }
+
+  .step { padding-left: 3rem; padding-bottom: 2rem; margin-left: 0.8rem; }
+  .step::before { width: 2rem; height: 2rem; left: -1.1rem; font-size: 0.8rem; }
+  .step h4 { font-size: 0.95rem; }
+  .step p { font-size: 0.88rem; }
+
+  .stats-row { gap: 1.5rem; justify-content: center; }
+  .highlight-num { font-size: 2rem; }
+  .highlight-label { font-size: 0.72rem; }
+
+  footer { padding: 2rem 1rem; font-size: 0.78rem; }
+}
+
+/* ========= MOBILE SMALL: 480px ========= */
+@media (max-width: 480px) {
+  body { font-size: 14px; }
+  .hero { min-height: 80vh; padding: 1rem; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero p { font-size: 0.9rem; }
+  .hero-icons { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+
+  .container { padding: 0 0.75rem; }
+  section { padding: 2.5rem 0; }
+
+  h2 { font-size: 1.3rem; }
+  h3 { font-size: 1.05rem; }
+
+  .card { padding: 1rem; }
+  .card h4 { font-size: 1rem; }
+  .card p { font-size: 0.85rem; }
+
+  .illust-box { padding: 0.5rem; }
+  .illust-box svg { min-width: 420px; }
+
+  .stats-row { gap: 1rem; }
+  .stat-item { min-width: 45%; }
+  .highlight-num { font-size: 1.7rem; }
+}
+
+/* ========= TOUCH: smoother scroll for SVG diagrams ========= */
+.illust-box {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* hint de scroll horizontal em mobile */
+@media (max-width: 768px) {
+  .illust-box { position: relative; }
+  .illust-box::after {
+    content: '← arraste para ver →';
+    display: block;
+    text-align: center;
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-top: 0.3rem;
+    opacity: 0.6;
+  }
+}
+
+/* ========= HIGHLIGHTS ========= */
+.highlight-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--sun);
+}
+
+.highlight-label {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+
+.stat-item { text-align: center; }
+
+/* ========= FOOTER ========= */
+footer {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<header class="hero">
+  <div class="hero-badge">Tutorial Completo &bull; Agricultura de Precisão</div>
+  <h1>O Sistema Terra e o Sensoriamento Remoto na Agricultura</h1>
+  <p>Solo, vento, ar e água — como satélites e geoprocessamento transformam dados do planeta em decisões que salvam safras.</p>
+  <div class="hero-icons">
+    <div class="hero-icon-item">
+      <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#8b6914" stroke-width="2"/><path d="M8 30c4-6 10-2 14-8s8-4 14-2" stroke="#4a7c28" stroke-width="2.5" fill="none"/><circle cx="22" cy="14" r="3" fill="#e8a317"/></svg>
+      <span>Solo</span>
+    </div>
+    <div class="hero-icon-item">
+      <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#2b5f8e" stroke-width="2"/><path d="M10 22c3-5 6 3 12 0s8-4 12 0" stroke="#3a9fd4" stroke-width="2.5" fill="none"/><path d="M8 28c4-3 8 2 14 0s8-3 12-1" stroke="#3a9fd4" stroke-width="1.5" fill="none" opacity="0.5"/></svg>
+      <span>Água</span>
+    </div>
+    <div class="hero-icon-item">
+      <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#58a6ff" stroke-width="2"/><path d="M12 26c2-8 6-12 10-12s8 4 10 12" stroke="#58a6ff" stroke-width="2" fill="none"/><line x1="22" y1="14" x2="22" y2="8" stroke="#58a6ff" stroke-width="1.5"/><line x1="28" y1="16" x2="32" y2="12" stroke="#58a6ff" stroke-width="1.5"/></svg>
+      <span>Ar</span>
+    </div>
+    <div class="hero-icon-item">
+      <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#6e7681" stroke-width="2"/><path d="M10 20 Q16 14 22 20 Q28 26 34 20" stroke="#8b949e" stroke-width="2.5" fill="none"/><path d="M10 26 Q16 20 22 26 Q28 32 34 26" stroke="#8b949e" stroke-width="1.5" fill="none" opacity="0.4"/></svg>
+      <span>Vento</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== NAV ==================== -->
+<nav class="toc">
+  <a href="#s1">Fundamentos</a>
+  <a href="#s2">Espectro</a>
+  <a href="#s2b">Satélites</a>
+  <a href="#s3">Solo &amp; Água</a>
+  <a href="#s4">Ar &amp; Vento</a>
+  <a href="#s4b">Evapotranspiração</a>
+  <a href="#s5">Geoprocessamento</a>
+  <a href="#s6">Índices</a>
+  <a href="#s6b">Drones &amp; VANTs</a>
+  <a href="#s7">Tutorial QGIS</a>
+  <a href="#s8">Temperatura LST</a>
+  <a href="#s8b">Google Earth Engine</a>
+  <a href="#s9">Ferrugem da Soja</a>
+  <a href="#s9b">Pragas &amp; Doenças</a>
+  <a href="#s10">Economia</a>
+</nav>
+
+<!-- ==================== SEÇÃO 1 ==================== -->
+<section id="s1">
+<div class="container">
+
+<h2><span class="num">01</span> O Que É Sensoriamento Remoto?</h2>
+<p class="section-lead">A ciência de enxergar a Terra sem tocá-la — usando a luz como mensageira.</p>
+
+<p>Sensoriamento remoto é o conjunto de técnicas que permite obter informações sobre alvos na superfície terrestre <strong>sem contato físico</strong>. O mensageiro é a <strong>Radiação Eletromagnética (REM)</strong> — a luz, em todas as suas formas, que viaja pelo espaço a ~300.000 km/s.</p>
+
+<!-- DIAGRAMA: SOL → ATMOSFERA → PLANTA → SATÉLITE -->
+<div class="illust-box">
+<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1628"/>
+      <stop offset="60%" stop-color="#162a4a"/>
+      <stop offset="100%" stop-color="#1a3520"/>
+    </linearGradient>
+    <linearGradient id="sunRay" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4c542" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#f4c542" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="340" rx="8" fill="url(#skyGrad)"/>
+
+  <!-- Sol -->
+  <circle cx="80" cy="55" r="38" fill="#e8a317" opacity="0.9"/>
+  <circle cx="80" cy="55" r="28" fill="#f4c542"/>
+  <text x="80" y="60" text-anchor="middle" fill="#5c4510" font-size="12" font-weight="700">SOL</text>
+
+  <!-- Raios solares descendo -->
+  <line x1="118" y1="70" x2="340" y2="200" stroke="#f4c542" stroke-width="2" stroke-dasharray="8 4" opacity="0.7"/>
+  <line x1="115" y1="78" x2="360" y2="210" stroke="#f4c542" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.4"/>
+
+  <!-- Atmosfera -->
+  <rect x="200" y="120" width="400" height="30" rx="15" fill="rgba(88,166,255,0.12)" stroke="rgba(88,166,255,0.3)" stroke-width="1"/>
+  <text x="400" y="140" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600" letter-spacing="3">ATMOSFERA — FILTRO GASOSO</text>
+
+  <!-- Solo -->
+  <rect x="100" y="270" width="600" height="70" rx="4" fill="#3d2b0a"/>
+  <rect x="100" y="260" width="600" height="15" rx="2" fill="#5c4510"/>
+
+  <!-- Plantas -->
+  <g transform="translate(300,200)">
+    <rect x="-2" y="0" width="4" height="60" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-5" rx="22" ry="18" fill="#4a7c28"/>
+    <ellipse cx="-12" cy="10" rx="16" ry="12" fill="#3d6b20"/>
+    <ellipse cx="14" cy="8" rx="14" ry="10" fill="#56882e"/>
+  </g>
+  <g transform="translate(360,205)">
+    <rect x="-2" y="0" width="4" height="55" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-5" rx="20" ry="16" fill="#4a7c28"/>
+    <ellipse cx="12" cy="6" rx="14" ry="10" fill="#56882e"/>
+  </g>
+  <g transform="translate(420,198)">
+    <rect x="-2" y="0" width="4" height="62" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-5" rx="24" ry="18" fill="#4a7c28"/>
+    <ellipse cx="-14" cy="8" rx="15" ry="11" fill="#3d6b20"/>
+  </g>
+
+  <text x="360" y="290" text-anchor="middle" fill="#c9a84c" font-size="11" font-weight="600">DOSSEL AGRÍCOLA — LAVOURA DE SOJA</text>
+
+  <!-- Reflexão subindo -->
+  <line x1="380" y1="195" x2="640" y2="65" stroke="#7cc242" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.8"/>
+  <text x="540" y="110" fill="#7cc242" font-size="10" font-weight="600" transform="rotate(-30 540 110)">RADIAÇÃO REFLETIDA</text>
+
+  <!-- Satélite -->
+  <g transform="translate(660,40)">
+    <rect x="-8" y="-6" width="16" height="12" rx="2" fill="#8b949e" stroke="#ccc" stroke-width="1"/>
+    <rect x="-35" y="-3" width="25" height="6" rx="1" fill="#2b5f8e" stroke="#58a6ff" stroke-width="0.5"/>
+    <rect x="10" y="-3" width="25" height="6" rx="1" fill="#2b5f8e" stroke="#58a6ff" stroke-width="0.5"/>
+    <line x1="0" y1="6" x2="-10" y2="20" stroke="#58a6ff" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="0" y1="6" x2="10" y2="20" stroke="#58a6ff" stroke-width="1" stroke-dasharray="3 2"/>
+  </g>
+  <text x="660" y="78" text-anchor="middle" fill="#e6edf3" font-size="11" font-weight="700">SATÉLITE</text>
+  <text x="660" y="92" text-anchor="middle" fill="#8b949e" font-size="9">Sentinel-2 / Landsat-8</text>
+
+  <!-- Labels -->
+  <text x="200" y="168" fill="#f4c542" font-size="10" font-weight="600" transform="rotate(30 200 168)">ENERGIA SOLAR ↓</text>
+</svg>
+<div class="caption">Figura 1 — Caminho da radiação: Sol → Atmosfera → Planta → Reflexão → Satélite</div>
+</div>
+
+<h3>As Duas Fontes de Energia</h3>
+<div class="dual">
+  <div class="card">
+    <div class="card-icon" style="background:rgba(232,163,23,0.15);">☀️</div>
+    <h4>O Sol — Ondas Curtas</h4>
+    <p>Extremamente quente, emite radiação concentrada no visível e infravermelho próximo. É a fonte primária que ilumina as lavouras para os sensores passivos captarem o reflexo.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon" style="background:rgba(192,57,43,0.15);">🌍</div>
+    <h4>A Terra — Ondas Longas</h4>
+    <p>Absorve a energia solar e a reemite como calor (infravermelho termal). Satélites com sensor TIR captam essa emissão para medir a temperatura da superfície.</p>
+  </div>
+</div>
+
+<h3>Equações Fundamentais</h3>
+
+<div class="formula-box">
+  <span class="label">Velocidade da onda</span>
+  c = f × λ &nbsp;&nbsp;→&nbsp;&nbsp; 300.000 km/s = frequência × comprimento de onda
+</div>
+
+<div class="formula-box">
+  <span class="label">Energia do fóton (Equação de Planck)</span>
+  Q = h × f &nbsp;&nbsp;→&nbsp;&nbsp; h = 6,625 × 10⁻³⁴ J·s
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(232,163,23,0.15);">💡</div>
+  <div class="content">
+    <h4>Princípio-chave</h4>
+    <p>Quanto <strong>maior a energia</strong> da fonte → <strong>maior a frequência</strong> → <strong>menor o comprimento de onda</strong>. Por isso o Sol (quente) emite ondas curtas e a Terra (fria) emite ondas longas.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 2 ==================== -->
+<section id="s2">
+<div class="container">
+
+<h2><span class="num">02</span> O Espectro Eletromagnético na Agronomia</h2>
+<p class="section-lead">Cada faixa do espectro revela um segredo diferente sobre a lavoura.</p>
+
+<!-- DIAGRAMA: Espectro -->
+<div class="illust-box">
+<svg viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="250" rx="8" fill="#0f1620"/>
+
+  <!-- Barra do espectro -->
+  <defs>
+    <linearGradient id="specGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7b2ff2"/>
+      <stop offset="10%" stop-color="#3b5bdb"/>
+      <stop offset="22%" stop-color="#22b8cf"/>
+      <stop offset="33%" stop-color="#40c057"/>
+      <stop offset="44%" stop-color="#fcc419"/>
+      <stop offset="52%" stop-color="#ff6b6b"/>
+      <stop offset="62%" stop-color="#c92a2a"/>
+      <stop offset="75%" stop-color="#862e2e"/>
+      <stop offset="88%" stop-color="#4a1a1a"/>
+      <stop offset="100%" stop-color="#1a0a0a"/>
+    </linearGradient>
+  </defs>
+
+  <text x="400" y="28" text-anchor="middle" fill="#8b949e" font-size="11" font-weight="600" letter-spacing="3">ESPECTRO ELETROMAGNÉTICO</text>
+
+  <rect x="40" y="42" width="720" height="32" rx="6" fill="url(#specGrad)" opacity="0.9"/>
+
+  <!-- Labels do espectro -->
+  <g font-size="9" fill="#e6edf3" font-weight="600" text-anchor="middle">
+    <text x="75" y="90">UV</text>
+    <text x="160" y="90">AZUL</text>
+    <text x="230" y="90">VERDE</text>
+    <text x="310" y="90">VERMELHO</text>
+    <text x="420" y="90">NIR</text>
+    <text x="530" y="90">SWIR</text>
+    <text x="635" y="90">TIR</text>
+    <text x="730" y="90">MICRO-ONDAS</text>
+  </g>
+
+  <!-- Comprimentos de onda -->
+  <g font-size="8" fill="#6e7681" text-anchor="middle">
+    <text x="75" y="102">0,003-0,38μm</text>
+    <text x="200" y="102">0,39-0,70μm</text>
+    <text x="420" y="102">0,70-1,3μm</text>
+    <text x="530" y="102">1,3-6μm</text>
+    <text x="635" y="102">6-1000μm</text>
+    <text x="730" y="102">1mm-1m</text>
+  </g>
+
+  <!-- Separadores -->
+  <g stroke="#8b949e" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.4">
+    <line x1="120" y1="42" x2="120" y2="105"/>
+    <line x1="370" y1="42" x2="370" y2="105"/>
+    <line x1="475" y1="42" x2="475" y2="105"/>
+    <line x1="580" y1="42" x2="580" y2="105"/>
+    <line x1="690" y1="42" x2="690" y2="105"/>
+  </g>
+
+  <!-- Aplicações -->
+  <g font-size="9" fill="#8b949e">
+    <rect x="135" y="120" width="220" height="44" rx="6" fill="rgba(74,124,40,0.15)" stroke="rgba(74,124,40,0.4)" stroke-width="1"/>
+    <text x="245" y="138" text-anchor="middle" fill="#7cc242" font-weight="700" font-size="10">🌿 PAR — Fotossíntese</text>
+    <text x="245" y="153" text-anchor="middle" fill="#7cc242" font-size="8">Clorofila absorve vermelho + azul</text>
+
+    <rect x="375" y="120" width="100" height="44" rx="6" fill="rgba(88,166,255,0.1)" stroke="rgba(88,166,255,0.3)" stroke-width="1"/>
+    <text x="425" y="138" text-anchor="middle" fill="#58a6ff" font-weight="700" font-size="10">🍃 Biomassa</text>
+    <text x="425" y="153" text-anchor="middle" fill="#58a6ff" font-size="8">Alta reflectância</text>
+
+    <rect x="485" y="120" width="90" height="44" rx="6" fill="rgba(30,111,160,0.15)" stroke="rgba(30,111,160,0.4)" stroke-width="1"/>
+    <text x="530" y="138" text-anchor="middle" fill="#5dbde8" font-weight="700" font-size="10">💧 Umidade</text>
+    <text x="530" y="153" text-anchor="middle" fill="#5dbde8" font-size="8">Absorção H₂O</text>
+
+    <rect x="590" y="120" width="90" height="44" rx="6" fill="rgba(192,57,43,0.15)" stroke="rgba(192,57,43,0.4)" stroke-width="1"/>
+    <text x="635" y="138" text-anchor="middle" fill="#f87171" font-weight="700" font-size="10">🌡️ Temp.</text>
+    <text x="635" y="153" text-anchor="middle" fill="#f87171" font-size="8">Calor emitido</text>
+
+    <rect x="695" y="120" width="70" height="44" rx="6" fill="rgba(139,148,158,0.1)" stroke="rgba(139,148,158,0.3)" stroke-width="1"/>
+    <text x="730" y="138" text-anchor="middle" fill="#8b949e" font-weight="700" font-size="10">📡 Radar</text>
+    <text x="730" y="153" text-anchor="middle" fill="#8b949e" font-size="8">Atravessa nuvens</text>
+  </g>
+
+  <!-- Janela atmosférica -->
+  <rect x="120" y="185" width="570" height="30" rx="6" fill="rgba(88,166,255,0.05)" stroke="rgba(88,166,255,0.2)" stroke-width="1" stroke-dasharray="5 3"/>
+  <text x="405" y="205" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="600">JANELAS ATMOSFÉRICAS — onde a radiação passa sem ser absorvida</text>
+
+  <text x="400" y="240" text-anchor="middle" fill="#6e7681" font-size="9">~70% da energia solar concentra-se entre 0,3 e 0,7 μm</text>
+</svg>
+<div class="caption">Figura 2 — Espectro eletromagnético e as bandas úteis para agricultura</div>
+</div>
+
+<h3>A Assinatura Espectral: A "Impressão Digital" da Planta</h3>
+
+<p>Quando a luz atinge uma folha, três coisas acontecem: parte é <strong>transmitida</strong>, parte é <strong>absorvida</strong> (para fotossíntese) e parte é <strong>refletida</strong> de volta ao céu. A fração refletida ao longo do espectro forma a <em>assinatura espectral</em> — a identidade do alvo.</p>
+
+<!-- DIAGRAMA: Assinatura espectral da soja -->
+<div class="illust-box">
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="320" rx="8" fill="#0f1620"/>
+
+  <!-- Eixos -->
+  <line x1="80" y1="260" x2="650" y2="260" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="80" y1="40" x2="80" y2="260" stroke="#30363d" stroke-width="1.5"/>
+
+  <text x="365" y="295" text-anchor="middle" fill="#8b949e" font-size="10">Comprimento de Onda (μm)</text>
+  <text x="30" y="150" text-anchor="middle" fill="#8b949e" font-size="10" transform="rotate(-90 30 150)">Reflectância (%)</text>
+
+  <!-- Labels eixo X -->
+  <g font-size="9" fill="#6e7681" text-anchor="middle">
+    <text x="120" y="278">0,4</text>
+    <text x="200" y="278">0,5</text>
+    <text x="280" y="278">0,6</text>
+    <text x="360" y="278">0,7</text>
+    <text x="440" y="278">0,9</text>
+    <text x="520" y="278">1,3</text>
+    <text x="600" y="278">1,6</text>
+  </g>
+
+  <!-- Labels eixo Y -->
+  <g font-size="9" fill="#6e7681" text-anchor="end">
+    <text x="72" y="260">0%</text>
+    <text x="72" y="205">20%</text>
+    <text x="72" y="150">40%</text>
+    <text x="72" y="95">60%</text>
+  </g>
+
+  <!-- Faixas espectrais de fundo -->
+  <rect x="100" y="40" width="60" height="220" fill="rgba(59,91,219,0.06)"/>
+  <rect x="160" y="40" width="80" height="220" fill="rgba(64,192,87,0.06)"/>
+  <rect x="240" y="40" width="100" height="220" fill="rgba(255,107,107,0.06)"/>
+  <rect x="340" y="40" width="180" height="220" fill="rgba(88,166,255,0.06)"/>
+  <rect x="520" y="40" width="120" height="220" fill="rgba(30,111,160,0.06)"/>
+
+  <g font-size="8" font-weight="600" text-anchor="middle">
+    <text x="130" y="55" fill="rgba(59,91,219,0.5)">AZUL</text>
+    <text x="200" y="55" fill="rgba(64,192,87,0.5)">VERDE</text>
+    <text x="290" y="55" fill="rgba(255,107,107,0.5)">VERM.</text>
+    <text x="430" y="55" fill="rgba(88,166,255,0.5)">NIR</text>
+    <text x="580" y="55" fill="rgba(30,111,160,0.5)">SWIR</text>
+  </g>
+
+  <!-- Curva: Soja Saudável -->
+  <polyline points="100,240 130,238 160,235 200,220 230,234 280,242 320,244 360,240 400,90 440,80 480,85 520,100 560,170 600,165"
+    fill="none" stroke="#4a7c28" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="440" cy="80" r="4" fill="#4a7c28"/>
+
+  <!-- Curva: Soja Doente -->
+  <polyline points="100,235 130,232 160,228 200,215 230,218 280,210 320,208 360,205 400,160 440,165 480,170 520,175 560,195 600,200"
+    fill="none" stroke="#e74c3c" stroke-width="2.5" stroke-dasharray="8 4" stroke-linejoin="round"/>
+
+  <!-- Anotações -->
+  <g font-size="9" font-weight="700">
+    <text x="462" y="72" fill="#4a7c28">▲ SOJA SAUDÁVEL</text>
+    <text x="462" y="158" fill="#e74c3c">▼ SOJA DOENTE</text>
+  </g>
+
+  <!-- Seta queda NIR -->
+  <line x1="450" y1="88" x2="450" y2="155" stroke="#f87171" stroke-width="1.5" marker-end="url(#arrowR)"/>
+  <defs><marker id="arrowR" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#f87171"/></marker></defs>
+  <text x="460" y="128" fill="#f87171" font-size="8" font-weight="600">Queda NIR = ALERTA!</text>
+
+  <!-- Legenda -->
+  <rect x="82" y="42" width="12" height="3" rx="1" fill="#4a7c28"/>
+  <text x="100" y="47" fill="#6e7681" font-size="8">Planta saudável — alta reflectância NIR</text>
+  <rect x="82" y="52" width="12" height="3" rx="1" fill="#e74c3c" stroke-dasharray="4 2"/>
+  <text x="100" y="57" fill="#6e7681" font-size="8">Planta atacada — NIR colapsa antes de sintomas visuais</text>
+</svg>
+<div class="caption">Figura 3 — Assinatura espectral da soja: saudável vs. atacada por praga</div>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(74,124,40,0.15);">🔬</div>
+  <div class="content">
+    <h4>Por que o satélite vê antes do agrônomo?</h4>
+    <p>Quando lagartas ou fungos atacam, a <strong>estrutura celular colapsa</strong> antes de qualquer sintoma visual. O resultado: a reflectância no NIR cai drasticamente e o vermelho sobe — o satélite detecta isso dias ou semanas antes do amarelecimento visível.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 2B: SATÉLITES ==================== -->
+<section id="s2b">
+<div class="container">
+
+<h2><span class="num">02B</span> Catálogo de Satélites e Plataformas Agrícolas</h2>
+<p class="section-lead">Conheça os "olhos no espaço" que vigiam as lavouras do planeta — cada um com forças e limitações distintas.</p>
+
+<h3>Satélites Ópticos Gratuitos (Governamentais)</h3>
+<div class="card-grid">
+  <div class="card" style="border-top:3px solid #58a6ff;">
+    <span class="tag tag-wind">ESA / Copernicus</span>
+    <h4>Sentinel-2A e 2B</h4>
+    <p><strong>Resolução espacial:</strong> 10 m (bandas visíveis e NIR), 20 m (red-edge e SWIR), 60 m (atmosféricas).</p>
+    <p><strong>Bandas:</strong> 13 bandas multiespectrais — inclui 3 bandas de red-edge exclusivas, fundamentais para detecção precoce de estresse foliar.</p>
+    <p><strong>Revisita:</strong> 5 dias (com os dois satélites combinados).</p>
+    <p><strong>Destaque:</strong> Melhor relação custo-benefício para agricultura. Dados 100% gratuitos no Copernicus Open Access Hub.</p>
+  </div>
+  <div class="card" style="border-top:3px solid #e8a317;">
+    <span class="tag tag-sun">NASA / USGS</span>
+    <h4>Landsat 8 e 9 (OLI/TIRS)</h4>
+    <p><strong>Resolução espacial:</strong> 30 m (multiespectral), 15 m (pancromática), 100 m (termal — reamostrável para 30 m).</p>
+    <p><strong>Bandas:</strong> 11 bandas — inclui 2 bandas termais (TIRS) que o Sentinel-2 não possui. Essencial para cálculo de LST e evapotranspiração.</p>
+    <p><strong>Revisita:</strong> 16 dias (8 dias combinando Landsat 8+9).</p>
+    <p><strong>Destaque:</strong> Acervo histórico desde 1972. Permite análise temporal de décadas de mudanças no uso do solo.</p>
+  </div>
+  <div class="card" style="border-top:3px solid #7cc242;">
+    <span class="tag tag-earth">ESA / Copernicus</span>
+    <h4>Sentinel-1A e 1B (Radar SAR)</h4>
+    <p><strong>Resolução espacial:</strong> 5 × 20 m (modo IW — Interferometric Wide).</p>
+    <p><strong>Bandas:</strong> Banda C (micro-ondas 5,4 GHz). Polarizações VV e VH.</p>
+    <p><strong>Revisita:</strong> 6-12 dias.</p>
+    <p><strong>Destaque:</strong> Enxerga através de nuvens e chuva, 24h por dia. Indispensável para monitorar acamamento por vento e umidade do solo na safra de verão chuvoso.</p>
+  </div>
+</div>
+
+<h3>Satélites Comerciais de Alta Resolução</h3>
+<div class="card-grid">
+  <div class="card">
+    <h4>🛰️ Planet (PlanetScope)</h4>
+    <p><strong>Resolução:</strong> 3-5 m. <strong>Revisita:</strong> diária (constelação de +200 nanosatélites). Ideal para monitoramento fenológico de culturas de ciclo curto.</p>
+  </div>
+  <div class="card">
+    <h4>🛰️ Maxar (WorldView)</h4>
+    <p><strong>Resolução:</strong> 0,3 m (pancromática) — consegue enxergar plantas individuais. <strong>Uso:</strong> inventário florestal, contagem de árvores, mapeamento de falhas de plantio.</p>
+  </div>
+  <div class="card">
+    <h4>🛰️ CBERS-4A (Brasil/China)</h4>
+    <p><strong>Resolução:</strong> 2 m (câmera WPM). <strong>Destaque:</strong> satélite sino-brasileiro gratuito. Útil para fiscalização ambiental e monitoramento do Cerrado e Amazônia.</p>
+  </div>
+  <div class="card">
+    <h4>🛰️ Amazonia-1 (INPE)</h4>
+    <p><strong>Resolução:</strong> 60 m. <strong>Revisita:</strong> 5 dias. <strong>Destaque:</strong> primeiro satélite de observação da Terra inteiramente projetado, integrado e testado no Brasil.</p>
+  </div>
+</div>
+
+<!-- Diagrama comparativo de satélites -->
+<div class="illust-box">
+<svg viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="360" rx="8" fill="#0f1620"/>
+  <text x="400" y="28" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="700" letter-spacing="2">COMPARAÇÃO DE SATÉLITES — RESOLUÇÃO vs REVISITA</text>
+
+  <!-- Eixos -->
+  <line x1="100" y1="310" x2="750" y2="310" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="100" y1="50" x2="100" y2="310" stroke="#30363d" stroke-width="1.5"/>
+  <text x="425" y="345" text-anchor="middle" fill="#8b949e" font-size="10">Tempo de Revisita (dias) →</text>
+  <text x="40" y="180" text-anchor="middle" fill="#8b949e" font-size="10" transform="rotate(-90 40 180)">← Resolução Espacial (mais fino)</text>
+
+  <!-- Labels eixo X -->
+  <g font-size="9" fill="#6e7681" text-anchor="middle">
+    <text x="140" y="328">1</text>
+    <text x="230" y="328">5</text>
+    <text x="370" y="328">8</text>
+    <text x="510" y="328">12</text>
+    <text x="650" y="328">16</text>
+  </g>
+  <!-- Labels eixo Y -->
+  <g font-size="9" fill="#6e7681" text-anchor="end">
+    <text x="92" y="300">60m</text>
+    <text x="92" y="240">30m</text>
+    <text x="92" y="180">10m</text>
+    <text x="92" y="120">3m</text>
+    <text x="92" y="80">0.3m</text>
+  </g>
+
+  <!-- Planet -->
+  <circle cx="140" cy="120" r="22" fill="rgba(74,124,40,0.3)" stroke="#7cc242" stroke-width="2"/>
+  <text x="140" y="117" text-anchor="middle" fill="#7cc242" font-size="8" font-weight="700">Planet</text>
+  <text x="140" y="129" text-anchor="middle" fill="#7cc242" font-size="7">3m / diário</text>
+
+  <!-- Maxar -->
+  <circle cx="200" cy="78" r="18" fill="rgba(232,163,23,0.2)" stroke="#e8a317" stroke-width="2"/>
+  <text x="200" y="75" text-anchor="middle" fill="#e8a317" font-size="7" font-weight="700">Maxar</text>
+  <text x="200" y="85" text-anchor="middle" fill="#e8a317" font-size="7">0.3m</text>
+
+  <!-- Sentinel-2 -->
+  <circle cx="230" cy="180" r="28" fill="rgba(88,166,255,0.2)" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="230" y="176" text-anchor="middle" fill="#58a6ff" font-size="9" font-weight="700">Sentinel-2</text>
+  <text x="230" y="190" text-anchor="middle" fill="#58a6ff" font-size="8">10m / 5 dias</text>
+
+  <!-- Sentinel-1 SAR -->
+  <circle cx="450" cy="160" r="24" fill="rgba(201,168,76,0.2)" stroke="#c9a84c" stroke-width="2"/>
+  <text x="450" y="155" text-anchor="middle" fill="#c9a84c" font-size="8" font-weight="700">Sentinel-1</text>
+  <text x="450" y="168" text-anchor="middle" fill="#c9a84c" font-size="7">SAR / 6-12d</text>
+
+  <!-- Landsat -->
+  <circle cx="650" cy="240" r="26" fill="rgba(192,57,43,0.2)" stroke="#e74c3c" stroke-width="2"/>
+  <text x="650" y="236" text-anchor="middle" fill="#e74c3c" font-size="9" font-weight="700">Landsat</text>
+  <text x="650" y="250" text-anchor="middle" fill="#e74c3c" font-size="8">30m / 16 dias</text>
+
+  <!-- CBERS -->
+  <circle cx="300" cy="140" r="16" fill="rgba(139,148,158,0.15)" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="300" y="137" text-anchor="middle" fill="#8b949e" font-size="7" font-weight="700">CBERS</text>
+  <text x="300" y="147" text-anchor="middle" fill="#8b949e" font-size="6">2m</text>
+
+  <!-- Amazonia-1 -->
+  <circle cx="230" cy="296" r="14" fill="rgba(139,148,158,0.15)" stroke="#8b949e" stroke-width="1"/>
+  <text x="230" y="293" text-anchor="middle" fill="#8b949e" font-size="6" font-weight="700">Amazonia-1</text>
+  <text x="230" y="303" text-anchor="middle" fill="#8b949e" font-size="6">60m</text>
+
+  <!-- Zona ideal agro -->
+  <rect x="150" y="140" width="200" height="100" rx="10" fill="none" stroke="#7cc242" stroke-width="1.5" stroke-dasharray="8 4" opacity="0.5"/>
+  <text x="250" y="255" text-anchor="middle" fill="#7cc242" font-size="8" font-weight="600" opacity="0.6">ZONA IDEAL PARA AGRO</text>
+</svg>
+<div class="caption">Figura 4 — Mapa comparativo: resolução espacial vs. tempo de revisita dos principais satélites</div>
+</div>
+
+<h3>Onde Baixar as Imagens (Portais Gratuitos)</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Portal</th><th>Satélites Disponíveis</th><th>Endereço</th></tr>
+</thead>
+<tbody>
+<tr><td>Copernicus Browser</td><td>Sentinel-1, 2, 3, 5P</td><td>browser.dataspace.copernicus.eu</td></tr>
+<tr><td>USGS EarthExplorer</td><td>Landsat, MODIS, ASTER</td><td>earthexplorer.usgs.gov</td></tr>
+<tr><td>Google Earth Engine</td><td>+900 datasets (Sentinel, Landsat, MODIS, ERA5, etc.)</td><td>earthengine.google.com</td></tr>
+<tr><td>INPE (DGI)</td><td>CBERS-4/4A, Amazonia-1</td><td>www.dgi.inpe.br/catalogo</td></tr>
+<tr><td>Planet Explorer</td><td>PlanetScope, SkySat</td><td>planet.com (plano gratuito limitado para educação)</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(232,163,23,0.15);">💡</div>
+  <div class="content">
+    <h4>Dica prática: combinando satélites</h4>
+    <p>Na agricultura de precisão, o ideal é combinar fontes: use o <strong>Sentinel-2</strong> para monitoramento frequente de NDVI/EVI, o <strong>Landsat 8</strong> quando precisar de temperatura (LST), e o <strong>Sentinel-1 SAR</strong> em períodos chuvosos, quando nuvens bloqueiam sensores ópticos. Essa fusão multisensor é chamada de <em>data fusion</em>.</p>
+  </div>
+</div>
+
+<h3>O Conceito de Órbita e Imageamento</h3>
+<p>Os satélites de observação da Terra operam em <strong>órbitas heliossíncronas</strong> — passando sobre o mesmo ponto sempre no mesmo horário local (geralmente por volta das 10h-10h30 da manhã, quando a iluminação solar é ideal e a formação de nuvens convectivas ainda é baixa). A altitude típica gira em torno de 690-786 km. A cada passagem, o sensor varre uma faixa do terreno chamada <strong>swath</strong> (290 km para o Sentinel-2, 185 km para o Landsat). A soma de todas essas passagens em N dias constitui o tempo de revisita.</p>
+
+<!-- Diagrama órbita -->
+<div class="illust-box">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="280" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="2">ÓRBITA HELIOSSÍNCRONA — COMO O SATÉLITE FOTOGRAFA</text>
+
+  <!-- Terra -->
+  <circle cx="350" cy="175" r="100" fill="#122a15" stroke="#2d5016" stroke-width="1.5"/>
+  <ellipse cx="350" cy="175" rx="100" ry="30" fill="none" stroke="#4a7c28" stroke-width="0.5" opacity="0.3"/>
+  <!-- Continentes estilizados -->
+  <path d="M300,140 Q320,120 350,130 Q380,115 390,140 Q400,160 380,175 Q360,180 340,170 Q310,165 300,140Z" fill="#2d5016" opacity="0.5"/>
+  <path d="M330,190 Q345,185 360,195 Q365,210 350,215 Q335,210 330,190Z" fill="#2d5016" opacity="0.4"/>
+
+  <!-- Órbita (elipse inclinada) -->
+  <ellipse cx="350" cy="170" rx="150" ry="140" fill="none" stroke="#58a6ff" stroke-width="1" stroke-dasharray="6 4" opacity="0.4" transform="rotate(-10 350 170)"/>
+
+  <!-- Satélite na órbita -->
+  <g transform="translate(225, 65)">
+    <rect x="-8" y="-5" width="16" height="10" rx="2" fill="#8b949e" stroke="#ccc" stroke-width="0.8"/>
+    <rect x="-28" y="-2" width="18" height="4" rx="1" fill="#2b5f8e"/>
+    <rect x="10" y="-2" width="18" height="4" rx="1" fill="#2b5f8e"/>
+  </g>
+  <text x="225" y="88" text-anchor="middle" fill="#e6edf3" font-size="9" font-weight="700">Sentinel-2</text>
+  <text x="225" y="100" text-anchor="middle" fill="#6e7681" font-size="8">786 km altitude</text>
+
+  <!-- Swath (faixa de varredura) -->
+  <path d="M220,73 L310,195 L400,195 L232,73Z" fill="rgba(88,166,255,0.08)" stroke="rgba(88,166,255,0.3)" stroke-width="1"/>
+  <text x="320" y="155" fill="#58a6ff" font-size="8" font-weight="600">SWATH</text>
+  <text x="320" y="167" fill="#58a6ff" font-size="7">290 km</text>
+
+  <!-- Sol -->
+  <circle cx="600" cy="60" r="30" fill="#e8a317" opacity="0.8"/>
+  <circle cx="600" cy="60" r="22" fill="#f4c542"/>
+  <text x="600" y="64" text-anchor="middle" fill="#5c4510" font-size="9" font-weight="700">SOL</text>
+
+  <!-- Raios -->
+  <line x1="570" y1="68" x2="410" y2="130" stroke="#f4c542" stroke-width="1" stroke-dasharray="6 4" opacity="0.3"/>
+
+  <!-- Horário -->
+  <text x="600" y="105" text-anchor="middle" fill="#6e7681" font-size="8">Passagem ~10h30 local</text>
+
+  <!-- Infos laterais -->
+  <g transform="translate(40, 120)" font-size="9" fill="#8b949e">
+    <text x="0" y="0" fill="#58a6ff" font-weight="700">Órbita polar</text>
+    <text x="0" y="16">• Heliossíncrona</text>
+    <text x="0" y="32">• Mesmo horário local</text>
+    <text x="0" y="48">• Cobertura global</text>
+    <text x="0" y="64">• Iluminação constante</text>
+  </g>
+</svg>
+<div class="caption">Figura 5 — Satélite em órbita heliossíncrona: passagem sempre no mesmo horário local com faixa de varredura (swath)</div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 3 ==================== -->
+<section id="s3">
+<div class="container">
+
+<h2><span class="num">03</span> O Binômio Solo &amp; Água</h2>
+<p class="section-lead">O solo é o reservatório vivo; a água é o motor que faz tudo funcionar.</p>
+
+<div class="illust-box">
+<svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="360" rx="8" fill="#0f1620"/>
+
+  <!-- Título -->
+  <text x="350" y="28" text-anchor="middle" fill="#c9a84c" font-size="13" font-weight="700">CICLO: SOLO → ÁGUA → PLANTA → SATÉLITE</text>
+
+  <!-- Solo -->
+  <rect x="50" y="240" width="600" height="100" rx="6" fill="#3d2b0a" stroke="#5c4510" stroke-width="1"/>
+  <text x="350" y="300" text-anchor="middle" fill="#8b6914" font-size="11" font-weight="600">PERFIL DO SOLO</text>
+  
+  <!-- Raízes -->
+  <line x1="250" y1="240" x2="240" y2="290" stroke="#6b4e1a" stroke-width="2"/>
+  <line x1="250" y1="260" x2="230" y2="300" stroke="#6b4e1a" stroke-width="1.5"/>
+  <line x1="350" y1="240" x2="360" y2="300" stroke="#6b4e1a" stroke-width="2"/>
+  <line x1="350" y1="265" x2="340" y2="310" stroke="#6b4e1a" stroke-width="1.5"/>
+
+  <!-- Gotas de água no solo -->
+  <g fill="#3a9fd4" opacity="0.6">
+    <ellipse cx="180" cy="270" rx="5" ry="6"/>
+    <ellipse cx="300" cy="285" rx="4" ry="5"/>
+    <ellipse cx="420" cy="275" rx="5" ry="6"/>
+    <ellipse cx="500" cy="290" rx="4" ry="5"/>
+    <ellipse cx="150" cy="310" rx="4" ry="5"/>
+    <ellipse cx="380" cy="315" rx="5" ry="6"/>
+  </g>
+
+  <!-- Planta saudável (esquerda) -->
+  <g transform="translate(250,140)">
+    <rect x="-3" y="0" width="6" height="100" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-10" rx="35" ry="26" fill="#4a7c28"/>
+    <ellipse cx="-18" cy="8" rx="22" ry="14" fill="#3d6b20"/>
+    <ellipse cx="20" cy="5" rx="20" ry="12" fill="#56882e"/>
+    <!-- Estômatos abertos -->
+    <ellipse cx="-8" cy="-2" rx="3" ry="1.5" fill="none" stroke="#7cc242" stroke-width="1"/>
+    <ellipse cx="10" cy="-8" rx="3" ry="1.5" fill="none" stroke="#7cc242" stroke-width="1"/>
+  </g>
+  <text x="250" y="120" text-anchor="middle" fill="#7cc242" font-size="10" font-weight="700">✅ HIDRATADA</text>
+  <text x="250" y="108" text-anchor="middle" fill="#6e7681" font-size="8">Estômatos abertos → transpira → resfria</text>
+
+  <!-- Seta evapotranspiração -->
+  <g transform="translate(250,95)">
+    <path d="M-15,30 Q-15,15 -5,10" stroke="#3a9fd4" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <path d="M0,30 Q0,10 5,5" stroke="#3a9fd4" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <path d="M15,30 Q15,15 10,8" stroke="#3a9fd4" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </g>
+  <text x="250" y="90" text-anchor="middle" fill="#3a9fd4" font-size="8">↑ vapor d'água ↑</text>
+
+  <!-- Planta estressada (direita) -->
+  <g transform="translate(450,155)">
+    <rect x="-3" y="0" width="6" height="85" fill="#6b5020"/>
+    <ellipse cx="0" cy="-5" rx="30" ry="20" fill="#7a6520"/>
+    <ellipse cx="-15" cy="8" rx="18" ry="10" fill="#8a752a"/>
+    <ellipse cx="16" cy="5" rx="16" ry="9" fill="#6b5a18"/>
+  </g>
+  <text x="450" y="120" text-anchor="middle" fill="#e74c3c" font-size="10" font-weight="700">❌ ESTRESSE HÍDRICO</text>
+  <text x="450" y="108" text-anchor="middle" fill="#6e7681" font-size="8">Estômatos fechados → não transpira → aquece</text>
+
+  <!-- Ondas de calor -->
+  <g stroke="#e74c3c" stroke-width="1" fill="none" opacity="0.5">
+    <path d="M430,145 Q435,135 440,145"/>
+    <path d="M450,142 Q455,130 460,142"/>
+    <path d="M465,145 Q470,135 475,145"/>
+  </g>
+
+  <!-- Satélite TIR -->
+  <g transform="translate(600,50)">
+    <rect x="-8" y="-5" width="16" height="10" rx="2" fill="#8b949e"/>
+    <rect x="-28" y="-2" width="18" height="4" rx="1" fill="#2b5f8e"/>
+    <rect x="10" y="-2" width="18" height="4" rx="1" fill="#2b5f8e"/>
+  </g>
+  <text x="600" y="72" text-anchor="middle" fill="#e6edf3" font-size="9" font-weight="700">Sensor TIR</text>
+
+  <!-- Seta detecção -->
+  <line x1="585" y1="60" x2="470" y2="140" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6 3" opacity="0.7"/>
+  <text x="540" y="95" fill="#f87171" font-size="8" font-weight="600" transform="rotate(-35 540 95)">Capta calor anômalo</text>
+
+  <!-- Tensiômetro no solo -->
+  <g transform="translate(120,245)">
+    <rect x="-4" y="-30" width="8" height="55" rx="2" fill="#58a6ff" opacity="0.7"/>
+    <circle cx="0" cy="-34" r="6" fill="#58a6ff"/>
+    <text x="0" y="-31" text-anchor="middle" fill="#0d1117" font-size="7" font-weight="700">T</text>
+  </g>
+  <text x="120" y="325" text-anchor="middle" fill="#58a6ff" font-size="8" font-weight="600">Tensiômetro (kPa)</text>
+
+</svg>
+<div class="caption">Figura 4 — O ciclo solo-água-planta e como o satélite detecta estresse hídrico via temperatura</div>
+</div>
+
+<h3>Sensores Proximais de Solo</h3>
+<div class="card-grid">
+  <div class="card">
+    <span class="tag tag-water">Tensão Hídrica</span>
+    <h4>Tensiômetro</h4>
+    <p>Mede a força (kPa) com que o solo retém a água. Quanto maior o valor, mais difícil é para a raiz extrair hidratação.</p>
+  </div>
+  <div class="card">
+    <span class="tag tag-water">Volume de Água</span>
+    <h4>Sonda Capacitiva</h4>
+    <p>Calcula o teor de água volumétrica no perfil do solo e monitora oscilações térmicas no subsolo ao longo do dia.</p>
+  </div>
+  <div class="card">
+    <span class="tag tag-sun">Temperatura</span>
+    <h4>Satélite TIR</h4>
+    <p>Espacializa a informação: solos úmidos esfriam devagar (alto calor específico). Quando a planta fecha os estômatos e para de transpirar, sua temperatura sobe — o satélite vê esse "hotspot".</p>
+  </div>
+</div>
+
+<h3>Formação do Solo: Os 5 Fatores Pedogenéticos</h3>
+<p>O solo não surge do nada — ele é produto de milhares de anos de transformação da rocha-mãe sob ação simultânea de cinco fatores que a pedologia clássica identifica como os "fatores de formação" de Jenny:</p>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-icon" style="background:rgba(139,105,20,0.2);">🪨</div>
+    <h4>Material de Origem</h4>
+    <p>A rocha-mãe define a composição mineral base. Basaltos originam solos ricos em ferro (Latossolos vermelhos do Paraná). Arenitos produzem solos mais arenosos e menos férteis.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon" style="background:rgba(30,111,160,0.2);">🌧️</div>
+    <h4>Clima</h4>
+    <p>Chuva e temperatura aceleram o intemperismo químico. No Brasil tropical, o calor e a água abundante produzem solos profundos e muito intemperizados (Latossolos), diferentes dos solos rasos de regiões semiáridas.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon" style="background:rgba(74,124,40,0.2);">🌿</div>
+    <h4>Organismos Vivos</h4>
+    <p>Raízes, minhocas, cupins, fungos e bactérias desagregam a rocha e incorporam matéria orgânica. Um hectare de solo saudável pode conter mais de 5 toneladas de organismos vivos.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon" style="background:rgba(139,148,158,0.2);">⛰️</div>
+    <h4>Relevo (Topografia)</h4>
+    <p>Em encostas íngremes, a erosão remove solo mais rápido do que se forma. Em várzeas planas, água acumula e gera solos hidromórficos (Gleissolos). O satélite usa modelos digitais de elevação (DEM) para prever essa variabilidade.</p>
+  </div>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(139,105,20,0.2);">⏱️</div>
+  <div class="content">
+    <h4>O 5º fator: Tempo</h4>
+    <p>A formação de 1 cm de solo pode levar de <strong>100 a 1.000 anos</strong>. Um Latossolo profundo do Cerrado, com 10-20 metros de espessura, representa milhões de anos de pedogênese. Erosão descontrolada destrói em meses o que a natureza construiu em milênios.</p>
+  </div>
+</div>
+
+<h3>Tipos de Água no Solo — O Que a Planta Consegue Beber?</h3>
+<p>Nem toda água presente no solo está disponível para a planta. A classificação hídrica do perfil é dividida em três faixas críticas que determinam a sobrevivência da cultura:</p>
+
+<!-- Diagrama água no solo -->
+<div class="illust-box">
+<svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="280" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#5dbde8" font-size="12" font-weight="700" letter-spacing="2">DISPONIBILIDADE DE ÁGUA NO SOLO</text>
+
+  <!-- Barra horizontal de gradiente -->
+  <defs>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a0a0a"/>
+      <stop offset="30%" stop-color="#8b6914"/>
+      <stop offset="55%" stop-color="#3a9fd4"/>
+      <stop offset="100%" stop-color="#1e6fa0"/>
+    </linearGradient>
+  </defs>
+  <rect x="80" y="55" width="540" height="28" rx="6" fill="url(#waterGrad)" opacity="0.8"/>
+
+  <!-- Marcadores -->
+  <line x1="240" y1="50" x2="240" y2="90" stroke="#e74c3c" stroke-width="2"/>
+  <line x1="410" y1="50" x2="410" y2="90" stroke="#e8a317" stroke-width="2"/>
+
+  <!-- Labels topo -->
+  <text x="160" y="48" text-anchor="middle" fill="#e74c3c" font-size="9" font-weight="700">PONTO DE MURCHA</text>
+  <text x="160" y="105" text-anchor="middle" fill="#e74c3c" font-size="8">Permanente (PMP)</text>
+  <text x="325" y="48" text-anchor="middle" fill="#7cc242" font-size="9" font-weight="700">ÁGUA DISPONÍVEL</text>
+  <text x="325" y="105" text-anchor="middle" fill="#7cc242" font-size="8">A planta consegue absorver</text>
+  <text x="500" y="48" text-anchor="middle" fill="#e8a317" font-size="9" font-weight="700">CAPACIDADE DE CAMPO</text>
+  <text x="500" y="105" text-anchor="middle" fill="#e8a317" font-size="8">(CC)</text>
+
+  <!-- Explicações -->
+  <rect x="60" y="130" width="180" height="75" rx="8" fill="rgba(192,57,43,0.1)" stroke="#c0392b" stroke-width="1"/>
+  <text x="150" y="150" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">🚫 Água Indisponível</text>
+  <text x="150" y="166" text-anchor="middle" fill="#6e7681" font-size="8">Retida por forças coloidais</text>
+  <text x="150" y="180" text-anchor="middle" fill="#6e7681" font-size="8">tão fortes que a raiz não</text>
+  <text x="150" y="194" text-anchor="middle" fill="#6e7681" font-size="8">consegue extraí-la</text>
+
+  <rect x="260" y="130" width="180" height="75" rx="8" fill="rgba(74,124,40,0.1)" stroke="#4a7c28" stroke-width="1.5"/>
+  <text x="350" y="150" text-anchor="middle" fill="#7cc242" font-size="9" font-weight="700">✅ Água Utilizável</text>
+  <text x="350" y="166" text-anchor="middle" fill="#6e7681" font-size="8">Entre PMP e CC.</text>
+  <text x="350" y="180" text-anchor="middle" fill="#6e7681" font-size="8">NDWI do satélite monitora</text>
+  <text x="350" y="194" text-anchor="middle" fill="#6e7681" font-size="8">esta faixa crítica</text>
+
+  <rect x="460" y="130" width="180" height="75" rx="8" fill="rgba(30,111,160,0.1)" stroke="#1e6fa0" stroke-width="1"/>
+  <text x="550" y="150" text-anchor="middle" fill="#5dbde8" font-size="9" font-weight="700">💧 Água Gravitacional</text>
+  <text x="550" y="166" text-anchor="middle" fill="#6e7681" font-size="8">Excesso que percola por</text>
+  <text x="550" y="180" text-anchor="middle" fill="#6e7681" font-size="8">gravidade. Solo encharcado</text>
+  <text x="550" y="194" text-anchor="middle" fill="#6e7681" font-size="8">→ asfixia radicular</text>
+
+  <!-- Barra tensão -->
+  <text x="350" y="240" text-anchor="middle" fill="#8b949e" font-size="9" font-weight="600">TENSÃO DO TENSIÔMETRO (kPa)</text>
+  <g font-size="8" fill="#6e7681" text-anchor="middle">
+    <text x="160" y="258">> 1500 kPa</text>
+    <text x="325" y="258">30–200 kPa (ideal)</text>
+    <text x="500" y="258">6–10 kPa</text>
+  </g>
+</svg>
+<div class="caption">Figura — Faixas de disponibilidade hídrica no solo: do ponto de murcha à saturação</div>
+</div>
+
+<h3>O Ciclo da Água na Fazenda — Visão Sistêmica</h3>
+<p>A água na propriedade não é um recurso estático. Ela circula continuamente entre atmosfera, solo, planta e corpos hídricos. Compreender esse ciclo é essencial para interpretar os índices de umidade captados por satélite:</p>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>🌧️ Precipitação</h4>
+    <p>Chuva chega ao solo. Parte infiltra, parte escoa superficialmente (runoff), parte é interceptada pelo dossel foliar. Pluviômetros medem; satélites como o GPM da NASA estimam precipitação em áreas sem estações.</p>
+  </div>
+  <div class="card">
+    <h4>⬇️ Infiltração</h4>
+    <p>A água penetra no perfil. A taxa depende da textura (argiloso infiltra devagar, arenoso rápido), da compactação e da cobertura vegetal. Plantio direto mantém palhada que eleva a infiltração.</p>
+  </div>
+  <div class="card">
+    <h4>🌿 Absorção Radicular</h4>
+    <p>Raízes extraem água da zona entre PMP e CC. A soja concentra ~80% das raízes nos primeiros 40 cm de solo. Sensores proximais e sondas de perfil monitoram a depleção hídrica em cada profundidade.</p>
+  </div>
+  <div class="card">
+    <h4>💨 Evapotranspiração (ET)</h4>
+    <p>Soma da evaporação do solo + transpiração das folhas. É o processo que resfria a planta. Quando a ET cessa (falta d'água), a temperatura foliar sobe e o satélite TIR detecta. O balanço entre precipitação e ET determina se a lavoura está em superávit ou déficit hídrico.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 4 ==================== -->
+<section id="s4">
+<div class="container">
+
+<h2><span class="num">04</span> O Sistema Ar &amp; Vento</h2>
+<p class="section-lead">Da brisa benéfica à ventania destrutiva — e como o radar SAR enxerga através das nuvens.</p>
+
+<div class="dual">
+  <div>
+    <h3>O Lado Bom do Vento</h3>
+    <div class="card" style="border-color:rgba(74,124,40,0.3);">
+      <p>Brisas suaves são <strong>indispensáveis</strong>: polinização do milho (anemófila), secagem natural de folhas após o orvalho e prevenção de fungos que prosperam em ambientes estagnados e úmidos.</p>
+    </div>
+
+    <h3>O Lado Devastador</h3>
+    <div class="card" style="border-color:rgba(192,57,43,0.3);">
+      <span class="tag tag-danger">Acamamento</span>
+      <h4>Tombamento e Quebra de Colmos</h4>
+      <p>Ventanias extremas + chuva torrencial em solos saturados = plantas tombam. Ocorre nas fases reprodutivas (florescimento → maturação). Consequências: perda de luz solar, grãos não enchem, doenças proliferam no microclima úmido e as colheitadeiras não operam.</p>
+    </div>
+  </div>
+
+  <div>
+    <h3>Instrumentos de Medição</h3>
+    <div class="card-grid" style="grid-template-columns:1fr;">
+      <div class="card">
+        <h4>🌬️ Anemômetro Sônico</h4>
+        <p>Velocidade, força e direção do vento com alta precisão vetorial.</p>
+      </div>
+      <div class="card">
+        <h4>💧 Higrômetro</h4>
+        <p>Umidade relativa do ar — essencial para modelos de evapotranspiração.</p>
+      </div>
+      <div class="card">
+        <h4>📊 Barômetro</h4>
+        <p>Pressão atmosférica — antecipa frentes de chuva e tempestades.</p>
+      </div>
+      <div class="card">
+        <h4>🌧️ Pluviômetro</h4>
+        <p>Volume de precipitação acumulada por período.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGRAMA: Radar SAR vs Acamamento -->
+<div class="illust-box">
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="300" rx="8" fill="#0f1620"/>
+
+  <text x="350" y="25" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="700" letter-spacing="2">RADAR SAR — DETECÇÃO DE ACAMAMENTO POR VENTO</text>
+
+  <!-- Nuvens -->
+  <g fill="#2c3444" opacity="0.8">
+    <ellipse cx="200" cy="65" rx="70" ry="25"/>
+    <ellipse cx="260" cy="58" rx="50" ry="20"/>
+    <ellipse cx="400" cy="60" rx="80" ry="28"/>
+    <ellipse cx="470" cy="55" rx="55" ry="22"/>
+  </g>
+  <text x="350" y="68" text-anchor="middle" fill="#6e7681" font-size="9" font-weight="600">☁ CAMADA DE NUVENS ☁</text>
+
+  <!-- Satélite SAR -->
+  <g transform="translate(580,35)">
+    <rect x="-10" y="-6" width="20" height="12" rx="3" fill="#c9a84c" stroke="#e8a317" stroke-width="1"/>
+    <rect x="-36" y="-3" width="24" height="6" rx="1" fill="#2b5f8e"/>
+    <rect x="12" y="-3" width="24" height="6" rx="1" fill="#2b5f8e"/>
+  </g>
+  <text x="580" y="60" text-anchor="middle" fill="#e8a317" font-size="9" font-weight="700">Sentinel-1 (SAR)</text>
+
+  <!-- Pulso radar descendo ATRAVÉS das nuvens -->
+  <line x1="568" y1="48" x2="200" y2="180" stroke="#e8a317" stroke-width="2" stroke-dasharray="10 5" opacity="0.7"/>
+  <line x1="572" y1="48" x2="480" y2="180" stroke="#e8a317" stroke-width="2" stroke-dasharray="10 5" opacity="0.7"/>
+  <text x="400" y="108" fill="#e8a317" font-size="8" font-weight="600">MICRO-ONDAS ATRAVESSAM NUVENS</text>
+
+  <!-- Solo -->
+  <rect x="40" y="240" width="620" height="50" rx="4" fill="#3d2b0a"/>
+
+  <!-- Plantas normais (esquerda) -->
+  <g transform="translate(120, 190)">
+    <rect x="-2" y="0" width="4" height="50" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-8" rx="12" ry="14" fill="#4a7c28"/>
+  </g>
+  <g transform="translate(150, 185)">
+    <rect x="-2" y="0" width="4" height="55" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-8" rx="12" ry="14" fill="#4a7c28"/>
+  </g>
+  <g transform="translate(180, 188)">
+    <rect x="-2" y="0" width="4" height="52" fill="#3a6b1a"/>
+    <ellipse cx="0" cy="-8" rx="12" ry="14" fill="#4a7c28"/>
+  </g>
+  <text x="150" y="260" text-anchor="middle" fill="#7cc242" font-size="9" font-weight="700">PLANTAS DE PÉ</text>
+  <text x="150" y="272" text-anchor="middle" fill="#6e7681" font-size="8">Alto retroespalhamento</text>
+
+  <!-- Plantas acamadas (direita) -->
+  <g transform="translate(420, 230)">
+    <ellipse cx="0" cy="0" rx="30" ry="6" fill="#6b5a18" opacity="0.7"/>
+    <line x1="-25" y1="3" x2="25" y2="-3" stroke="#5c4510" stroke-width="3"/>
+  </g>
+  <g transform="translate(470, 228)">
+    <ellipse cx="0" cy="0" rx="28" ry="5" fill="#6b5a18" opacity="0.7"/>
+    <line x1="-22" y1="2" x2="22" y2="-2" stroke="#5c4510" stroke-width="3"/>
+  </g>
+  <g transform="translate(520, 232)">
+    <ellipse cx="0" cy="0" rx="26" ry="5" fill="#6b5a18" opacity="0.7"/>
+    <line x1="-20" y1="3" x2="20" y2="-3" stroke="#5c4510" stroke-width="3"/>
+  </g>
+  <text x="470" y="260" text-anchor="middle" fill="#e74c3c" font-size="9" font-weight="700">PLANTAS ACAMADAS</text>
+  <text x="470" y="272" text-anchor="middle" fill="#6e7681" font-size="8">Retroespalhamento alterado</text>
+
+  <!-- Setas de vento -->
+  <g stroke="#58a6ff" stroke-width="2" fill="none" opacity="0.5">
+    <path d="M350,200 Q370,195 390,200 Q410,205 430,200"/>
+    <path d="M340,210 Q360,205 380,210 Q400,215 420,210"/>
+  </g>
+  <text x="390" y="220" fill="#58a6ff" font-size="8" font-weight="600">→→→ VENTANIA →→→</text>
+
+  <!-- Polarizações -->
+  <rect x="45" y="165" width="50" height="18" rx="3" fill="rgba(232,163,23,0.15)" stroke="#e8a317" stroke-width="1"/>
+  <text x="70" y="178" text-anchor="middle" fill="#e8a317" font-size="9" font-weight="700">VV + VH</text>
+</svg>
+<div class="caption">Figura 5 — Radar SAR do Sentinel-1 detecta acamamento através das nuvens via polarizações VV e VH</div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 4B: EVAPOTRANSPIRAÇÃO ==================== -->
+<section id="s4b">
+<div class="container">
+
+<h2><span class="num">04B</span> Evapotranspiração: O Termômetro Hídrico da Lavoura</h2>
+<p class="section-lead">A evapotranspiração (ET) integra solo, água, ar e planta num único indicador — o consumo hídrico real da cultura.</p>
+
+<p>A <strong>evapotranspiração</strong> é a soma de dois processos simultâneos: a <em>evaporação</em> da água do solo e a <em>transpiração</em> das folhas através dos estômatos. Ela representa o volume total de água que sai do sistema solo-planta para a atmosfera. É a variável que conecta todos os quatro elementos (solo, água, ar, vento) num único número acionável para irrigação.</p>
+
+<h3>Tipos de Evapotranspiração</h3>
+<div class="card-grid">
+  <div class="card" style="border-left:4px solid #58a6ff;">
+    <h4>ETo — Referência</h4>
+    <p>Evapotranspiração de uma grama hipotética (12 cm de altura, bem irrigada). Calculada pela equação de <strong>Penman-Monteith</strong> usando dados de estações meteorológicas: radiação solar, temperatura, umidade relativa e velocidade do vento. Serve como "linha de base" universal.</p>
+  </div>
+  <div class="card" style="border-left:4px solid #7cc242;">
+    <h4>ETc — Cultura</h4>
+    <p>A demanda hídrica real da cultura. Calculada como: <strong>ETc = ETo × Kc</strong>, onde Kc é o coeficiente de cultura, que varia de 0,3 (plântula recém-emergida) a 1,2 (dossel totalmente fechado). A soja no pico vegetativo chega a consumir 7-8 mm de água por dia.</p>
+  </div>
+  <div class="card" style="border-left:4px solid #e8a317;">
+    <h4>ETr — Real (por satélite)</h4>
+    <p>O que a planta <em>efetivamente</em> evapotranspirou, levando em conta restrições hídricas reais. Calculada pelo modelo <strong>SEBAL</strong> ou <strong>METRIC</strong> usando dados de temperatura de superfície (LST) do Landsat. Quando ETr &lt; ETc, há déficit hídrico confirmado.</p>
+  </div>
+</div>
+
+<div class="formula-box">
+  <span class="label">Balanço Hídrico Simplificado da Fazenda</span>
+  ΔArmazenamento = Precipitação + Irrigação − ETc − Escoamento − Percolação
+</div>
+
+<!-- Diagrama ET -->
+<div class="illust-box">
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="300" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#5dbde8" font-size="12" font-weight="700" letter-spacing="2">COMO O SATÉLITE CALCULA A EVAPOTRANSPIRAÇÃO</text>
+
+  <!-- Etapas -->
+  <rect x="40" y="55" width="130" height="70" rx="8" fill="rgba(192,57,43,0.1)" stroke="#e74c3c" stroke-width="1.5"/>
+  <text x="105" y="80" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">1. LST</text>
+  <text x="105" y="95" text-anchor="middle" fill="#6e7681" font-size="8">Temperatura de</text>
+  <text x="105" y="107" text-anchor="middle" fill="#6e7681" font-size="8">superfície (Landsat)</text>
+
+  <text x="185" y="90" fill="#6e7681" font-size="16">+</text>
+
+  <rect x="200" y="55" width="130" height="70" rx="8" fill="rgba(74,124,40,0.1)" stroke="#4a7c28" stroke-width="1.5"/>
+  <text x="265" y="80" text-anchor="middle" fill="#7cc242" font-size="9" font-weight="700">2. NDVI/SAVI</text>
+  <text x="265" y="95" text-anchor="middle" fill="#6e7681" font-size="8">Cobertura vegetal</text>
+  <text x="265" y="107" text-anchor="middle" fill="#6e7681" font-size="8">e vigor da cultura</text>
+
+  <text x="345" y="90" fill="#6e7681" font-size="16">+</text>
+
+  <rect x="360" y="55" width="130" height="70" rx="8" fill="rgba(88,166,255,0.1)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="425" y="80" text-anchor="middle" fill="#58a6ff" font-size="9" font-weight="700">3. Dados Meteo</text>
+  <text x="425" y="95" text-anchor="middle" fill="#6e7681" font-size="8">Radiação, vento,</text>
+  <text x="425" y="107" text-anchor="middle" fill="#6e7681" font-size="8">umidade do ar</text>
+
+  <text x="505" y="90" fill="#6e7681" font-size="16">→</text>
+
+  <rect x="520" y="50" width="150" height="80" rx="10" fill="rgba(232,163,23,0.1)" stroke="#e8a317" stroke-width="2"/>
+  <text x="595" y="72" text-anchor="middle" fill="#e8a317" font-size="10" font-weight="700">SEBAL / METRIC</text>
+  <text x="595" y="88" text-anchor="middle" fill="#e8a317" font-size="9">Balanço de energia</text>
+  <text x="595" y="102" text-anchor="middle" fill="#e8a317" font-size="9">pixel a pixel</text>
+  <text x="595" y="120" text-anchor="middle" fill="#6e7681" font-size="8">Rn − G = H + λET</text>
+
+  <!-- Resultado -->
+  <line x1="595" y1="135" x2="595" y2="155" stroke="#e8a317" stroke-width="1.5"/>
+
+  <rect x="445" y="160" width="220" height="55" rx="10" fill="rgba(74,124,40,0.15)" stroke="#7cc242" stroke-width="2"/>
+  <text x="555" y="182" text-anchor="middle" fill="#7cc242" font-size="10" font-weight="700">MAPA DE ETr</text>
+  <text x="555" y="198" text-anchor="middle" fill="#7cc242" font-size="9">mm/dia por pixel da fazenda</text>
+
+  <!-- Aplicações -->
+  <g transform="translate(60, 170)" font-size="9">
+    <text x="0" y="0" fill="#e6edf3" font-weight="700">Aplicações práticas:</text>
+    <text x="0" y="20" fill="#8b949e">💧 Lâmina de irrigação = ETc − chuva</text>
+    <text x="0" y="40" fill="#8b949e">🗺️ Mapa de zonas com déficit (ETr &lt; ETc)</text>
+    <text x="0" y="60" fill="#8b949e">💰 Economia de 20-40% na água irrigada</text>
+    <text x="0" y="80" fill="#8b949e">📊 Coeficiente de cultura (Kc) real por talhão</text>
+    <text x="0" y="100" fill="#8b949e">⚡ Eficiência de pivôs centrais em tempo real</text>
+  </g>
+</svg>
+<div class="caption">Figura — Fluxo de cálculo da evapotranspiração real via satélite (modelo SEBAL)</div>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(30,111,160,0.2);">📐</div>
+  <div class="content">
+    <h4>A equação do balanço de energia (Rn − G = H + λET)</h4>
+    <p><strong>Rn</strong> = radiação líquida (energia que entra). <strong>G</strong> = fluxo de calor para o solo. <strong>H</strong> = calor sensível (aquece o ar). <strong>λET</strong> = calor latente (evapora água). O satélite mede Rn e estima G e H via LST/NDVI, obtendo a ET como resíduo. Onde LST é alta e NDVI baixo, quase toda energia vira H (calor) — sinal de que a planta não está transpirando.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 5 ==================== -->
+<section id="s5">
+<div class="container">
+
+<h2><span class="num">05</span> Sensoriamento Remoto vs. Geoprocessamento</h2>
+<p class="section-lead">Um coleta, o outro analisa. Juntos, formam a inteligência espacial da fazenda.</p>
+
+<div class="illust-box">
+<svg viewBox="0 0 700 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="240" rx="8" fill="#0f1620"/>
+
+  <!-- Bloco SR -->
+  <rect x="40" y="40" width="260" height="160" rx="12" fill="rgba(30,111,160,0.1)" stroke="#1e6fa0" stroke-width="1.5"/>
+  <text x="170" y="68" text-anchor="middle" fill="#5dbde8" font-size="13" font-weight="700">SENSORIAMENTO REMOTO</text>
+  <text x="170" y="85" text-anchor="middle" fill="#6e7681" font-size="9">COLETA o dado bruto</text>
+
+  <g transform="translate(80, 105)" font-size="10" fill="#8b949e">
+    <text x="0" y="0">📡 Satélites orbitais</text>
+    <text x="0" y="22">🛩️ Drones (VANTs)</text>
+    <text x="0" y="44">📷 Câmeras multiespectrais</text>
+    <text x="0" y="66">🔭 Radiômetros termais</text>
+  </g>
+
+  <!-- Seta -->
+  <g transform="translate(320, 110)">
+    <rect x="0" y="0" width="60" height="30" rx="15" fill="rgba(232,163,23,0.15)" stroke="#e8a317" stroke-width="1"/>
+    <text x="30" y="20" text-anchor="middle" fill="#e8a317" font-size="18">→</text>
+  </g>
+
+  <!-- Bloco Geo -->
+  <rect x="400" y="40" width="260" height="160" rx="12" fill="rgba(74,124,40,0.1)" stroke="#4a7c28" stroke-width="1.5"/>
+  <text x="530" y="68" text-anchor="middle" fill="#7cc242" font-size="13" font-weight="700">GEOPROCESSAMENTO</text>
+  <text x="530" y="85" text-anchor="middle" fill="#6e7681" font-size="9">ANALISA e transforma em inteligência</text>
+
+  <g transform="translate(440, 105)" font-size="10" fill="#8b949e">
+    <text x="0" y="0">🗺️ SIG (QGIS, ArcGIS)</text>
+    <text x="0" y="22">📊 Índices de vegetação</text>
+    <text x="0" y="44">🧮 Álgebra de mapas</text>
+    <text x="0" y="66">🤖 Machine Learning</text>
+  </g>
+</svg>
+<div class="caption">Figura 6 — Sensoriamento Remoto coleta; Geoprocessamento transforma dados em decisões</div>
+</div>
+
+<h3>As 3 Resoluções dos Sensores</h3>
+<div class="card-grid">
+  <div class="card">
+    <span class="tag tag-earth">Resolução Espacial</span>
+    <h4>Tamanho do Pixel</h4>
+    <p>Determina o nível de detalhe visível no terreno. Satélites como o Planet oferecem pixels submétricos — capazes de diferenciar árvores individuais e estradas dentro da propriedade.</p>
+  </div>
+  <div class="card">
+    <span class="tag tag-sun">Resolução Espectral</span>
+    <h4>Nº de Bandas</h4>
+    <p>Quantas "fatias" do espectro o sensor captura. O olho humano = 3 bandas (RGB). Sensores hiperespectrais = centenas de bandas estreitas, identificando composições minerais e proteicas.</p>
+  </div>
+  <div class="card">
+    <span class="tag tag-wind">Resolução Temporal</span>
+    <h4>Tempo de Revisita</h4>
+    <p>Dias entre uma foto e outra do mesmo ponto. Essencial para culturas de ciclo curto como a soja, cujas fases fenológicas mudam em poucas semanas.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 6 ==================== -->
+<section id="s6">
+<div class="container">
+
+<h2><span class="num">06</span> Índices de Vegetação</h2>
+<p class="section-lead">A álgebra de mapas que transforma radiação em diagnóstico universal.</p>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Índice</th><th>Fórmula</th><th>O Que Ele Mede</th></tr>
+</thead>
+<tbody>
+<tr>
+  <td>NDVI</td>
+  <td style="font-family:'JetBrains Mono',monospace;color:#f4c542;font-size:0.85rem;">(NIR − Verm) / (NIR + Verm)</td>
+  <td>Biomassa verde, vigor, detecção de pragas. Varia de −1 (água) a +1 (floresta densa).</td>
+</tr>
+<tr>
+  <td>EVI</td>
+  <td style="font-family:'JetBrains Mono',monospace;color:#f4c542;font-size:0.85rem;">Constantes corretivas atm. + solo</td>
+  <td>Superior ao NDVI no ápice vegetativo, quando o dossel está fechado e o NDVI satura.</td>
+</tr>
+<tr>
+  <td>SAVI</td>
+  <td style="font-family:'JetBrains Mono',monospace;color:#f4c542;font-size:0.85rem;">NDVI + fator L (≈ 0,5)</td>
+  <td>Corrige ruído de solo exposto. Indispensável na emergência, quando a terra nua domina.</td>
+</tr>
+<tr>
+  <td>NDWI / NDMI</td>
+  <td style="font-family:'JetBrains Mono',monospace;color:#f4c542;font-size:0.85rem;">(NIR − SWIR) / (NIR + SWIR)</td>
+  <td>Grau de turgescência (conteúdo de água) da planta. Orienta manejos de irrigação por zona.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<!-- DIAGRAMA: Como nasce o NDVI -->
+<div class="illust-box">
+<svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="220" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="2">COMO O NDVI FUNCIONA</text>
+
+  <!-- Banda Vermelha -->
+  <rect x="60" y="50" width="140" height="100" rx="8" fill="rgba(255,107,107,0.1)" stroke="#ff6b6b" stroke-width="1.5"/>
+  <text x="130" y="75" text-anchor="middle" fill="#ff6b6b" font-size="11" font-weight="700">VERMELHO</text>
+  <text x="130" y="95" text-anchor="middle" fill="#6e7681" font-size="9">Planta absorve muito</text>
+  <text x="130" y="110" text-anchor="middle" fill="#6e7681" font-size="9">→ Reflectância BAIXA</text>
+  <rect x="85" y="122" width="90" height="16" rx="3" fill="#ff6b6b" opacity="0.15"/>
+  <rect x="85" y="122" width="18" height="16" rx="3" fill="#ff6b6b" opacity="0.5"/>
+  <text x="130" y="134" text-anchor="middle" fill="#ff6b6b" font-size="8">~10%</text>
+
+  <!-- Operação -->
+  <text x="245" y="100" text-anchor="middle" fill="#f4c542" font-size="24" font-weight="700">−</text>
+
+  <!-- Banda NIR -->
+  <rect x="280" y="50" width="140" height="100" rx="8" fill="rgba(88,166,255,0.1)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="350" y="75" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="700">NIR</text>
+  <text x="350" y="95" text-anchor="middle" fill="#6e7681" font-size="9">Planta reflete muito</text>
+  <text x="350" y="110" text-anchor="middle" fill="#6e7681" font-size="9">→ Reflectância ALTA</text>
+  <rect x="305" y="122" width="90" height="16" rx="3" fill="#58a6ff" opacity="0.15"/>
+  <rect x="305" y="122" width="72" height="16" rx="3" fill="#58a6ff" opacity="0.5"/>
+  <text x="350" y="134" text-anchor="middle" fill="#58a6ff" font-size="8">~50%</text>
+
+  <!-- Seta resultado -->
+  <text x="460" y="100" text-anchor="middle" fill="#f4c542" font-size="24" font-weight="700">→</text>
+
+  <!-- Resultado -->
+  <rect x="500" y="50" width="160" height="100" rx="8" fill="rgba(74,124,40,0.15)" stroke="#4a7c28" stroke-width="2"/>
+  <text x="580" y="78" text-anchor="middle" fill="#7cc242" font-size="12" font-weight="700">NDVI</text>
+  <text x="580" y="100" text-anchor="middle" fill="#f4c542" font-size="20" font-weight="700" font-family="'JetBrains Mono',monospace">≈ 0.67</text>
+  <text x="580" y="118" text-anchor="middle" fill="#7cc242" font-size="9">Planta SAUDÁVEL</text>
+  <text x="580" y="135" text-anchor="middle" fill="#6e7681" font-size="8">Valor alto = muito verde</text>
+
+  <!-- Escala -->
+  <defs>
+    <linearGradient id="ndviScale" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c0392b"/>
+      <stop offset="30%" stop-color="#e8a317"/>
+      <stop offset="70%" stop-color="#7cc242"/>
+      <stop offset="100%" stop-color="#2d5016"/>
+    </linearGradient>
+  </defs>
+  <rect x="150" y="175" width="400" height="14" rx="7" fill="url(#ndviScale)"/>
+  <text x="150" y="205" fill="#c0392b" font-size="9" font-weight="700">−1 (Água)</text>
+  <text x="350" y="205" text-anchor="middle" fill="#e8a317" font-size="9" font-weight="700">0 (Solo)</text>
+  <text x="550" y="205" text-anchor="end" fill="#2d5016" font-size="9" font-weight="700">+1 (Floresta)</text>
+</svg>
+<div class="caption">Figura 7 — O NDVI explora o contraste entre absorção no vermelho e reflectância no NIR</div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 6B: DRONES ==================== -->
+<section id="s6b">
+<div class="container">
+
+<h2><span class="num">06B</span> Drones e VANTs na Agricultura de Precisão</h2>
+<p class="section-lead">Quando o satélite não tem resolução suficiente, os drones voam a 120 metros e enxergam cada planta.</p>
+
+<p>Os <strong>Veículos Aéreos Não Tripulados (VANTs)</strong>, popularmente conhecidos como drones, complementam os satélites ao oferecer resolução centimétrica (1-5 cm/pixel) sob demanda, sem depender de órbitas ou condições de nebulosidade. No Brasil, a regulamentação da ANAC (RBAC-E nº 94) e da ANATEL exige homologação e registro para operação comercial.</p>
+
+<h3>Tipos de Drones Agrícolas</h3>
+<div class="card-grid">
+  <div class="card">
+    <h4>🛩️ Asa Fixa</h4>
+    <p><strong>Autonomia:</strong> 45-90 min (cobre 200-1000 ha por voo). Mais eficiente em grandes áreas. Utiliza câmeras multiespectrais para mapeamento. Precisa de pista para pouso. Exemplo: eBee SQ da senseFly.</p>
+  </div>
+  <div class="card">
+    <h4>🚁 Multirrotor</h4>
+    <p><strong>Autonomia:</strong> 20-40 min (cobre 30-100 ha por voo). Decolagem e pouso verticais. Ideal para inspeções pontuais, mapeamento de talhões menores e pulverização localizada. Exemplo: DJI Agras T40.</p>
+  </div>
+  <div class="card">
+    <h4>🚁 VTOL (Hybrid)</h4>
+    <p><strong>Autonomia:</strong> 60-120 min. Combina decolagem vertical do multirrotor com a eficiência aerodinâmica da asa fixa. Tendência crescente para propriedades de 500-5000 ha.</p>
+  </div>
+</div>
+
+<h3>Sensores Embarcados em Drones</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Sensor</th><th>O Que Captura</th><th>Aplicação</th></tr>
+</thead>
+<tbody>
+<tr><td>RGB (câmera comum)</td><td>Visível (3 bandas)</td><td>Ortomosaicos, contagem de plantas, falhas de plantio, estimativa de stand</td></tr>
+<tr><td>Multiespectral (5 bandas)</td><td>R, G, B, Red-Edge, NIR</td><td>NDVI/NDRE com resolução centimétrica, detecção precoce de pragas por talhão</td></tr>
+<tr><td>Hiperespectral (50-300 bandas)</td><td>Espectro contínuo 400-1000 nm</td><td>Identificação de deficiências nutricionais específicas (N, P, K), composição proteica</td></tr>
+<tr><td>Termal (LWIR)</td><td>Infravermelho termal 7,5-13,5 μm</td><td>Estresse hídrico em nível de planta individual, eficiência de pivôs, detecção de vazamentos</td></tr>
+<tr><td>LiDAR</td><td>Pulsos laser (retorno 3D)</td><td>Modelo digital de elevação (MDE) com precisão centimétrica, altura do dossel, volume de biomassa</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- Diagrama comparativo Satélite vs Drone -->
+<div class="illust-box">
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="260" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="700" letter-spacing="2">SATÉLITE vs. DRONE — QUANDO USAR CADA UM</text>
+
+  <!-- Satélite coluna -->
+  <rect x="40" y="50" width="290" height="180" rx="10" fill="rgba(88,166,255,0.06)" stroke="#58a6ff" stroke-width="1"/>
+  <g transform="translate(185,65)">
+    <rect x="-8" y="-5" width="16" height="10" rx="2" fill="#8b949e"/>
+    <rect x="-28" y="-2" width="18" height="4" rx="1" fill="#2b5f8e"/>
+    <rect x="10" y="-2" width="18" height="4" rx="1" fill="#2b5f8e"/>
+  </g>
+  <text x="185" y="85" text-anchor="middle" fill="#58a6ff" font-size="11" font-weight="700">SATÉLITE</text>
+  <g transform="translate(65, 105)" font-size="9" fill="#8b949e">
+    <text x="0" y="0" fill="#7cc242">✓ Cobertura de milhares de hectares</text>
+    <text x="0" y="18" fill="#7cc242">✓ Monitoramento contínuo automático</text>
+    <text x="0" y="36" fill="#7cc242">✓ Dados gratuitos (Sentinel, Landsat)</text>
+    <text x="0" y="54" fill="#7cc242">✓ Histórico de décadas</text>
+    <text x="0" y="76" fill="#f87171">✗ Resolução máxima ~3-10 m</text>
+    <text x="0" y="94" fill="#f87171">✗ Dependente de órbita (revisita fixa)</text>
+    <text x="0" y="112" fill="#f87171">✗ Nuvens bloqueiam sensores ópticos</text>
+  </g>
+
+  <!-- Drone coluna -->
+  <rect x="370" y="50" width="290" height="180" rx="10" fill="rgba(232,163,23,0.06)" stroke="#e8a317" stroke-width="1"/>
+  <g transform="translate(515,62)">
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#e8a317" stroke-width="1.5"/>
+    <circle cx="-12" cy="-8" r="4" fill="none" stroke="#e8a317" stroke-width="0.8"/>
+    <circle cx="12" cy="-8" r="4" fill="none" stroke="#e8a317" stroke-width="0.8"/>
+    <circle cx="-12" cy="8" r="4" fill="none" stroke="#e8a317" stroke-width="0.8"/>
+    <circle cx="12" cy="8" r="4" fill="none" stroke="#e8a317" stroke-width="0.8"/>
+  </g>
+  <text x="515" y="85" text-anchor="middle" fill="#e8a317" font-size="11" font-weight="700">DRONE / VANT</text>
+  <g transform="translate(395, 105)" font-size="9" fill="#8b949e">
+    <text x="0" y="0" fill="#7cc242">✓ Resolução centimétrica (1-5 cm)</text>
+    <text x="0" y="18" fill="#7cc242">✓ Voo sob demanda (quando quiser)</text>
+    <text x="0" y="36" fill="#7cc242">✓ Voa abaixo das nuvens</text>
+    <text x="0" y="54" fill="#7cc242">✓ Pulverização localizada integrada</text>
+    <text x="0" y="76" fill="#f87171">✗ Área limitada por bateria (20-90 min)</text>
+    <text x="0" y="94" fill="#f87171">✗ Custo de operador e manutenção</text>
+    <text x="0" y="112" fill="#f87171">✗ Regulamentação ANAC/ANATEL</text>
+  </g>
+</svg>
+<div class="caption">Figura — Comparação prática: satélite para visão macro, drone para visão micro</div>
+</div>
+
+<h3>Fluxo de Trabalho com Drone Agrícola</h3>
+<div class="steps">
+  <div class="step">
+    <h4>Planejamento de Voo</h4>
+    <p>No aplicativo (DJI GS Pro, Pix4Dcapture ou DroneDeploy), defina o polígono do talhão, a altitude de voo (80-120 m), a sobreposição frontal (80%) e lateral (70%). A sobreposição é essencial para a fotogrametria reconstruir o ortomosaico 3D.</p>
+  </div>
+  <div class="step">
+    <h4>Captura das Imagens</h4>
+    <p>O drone executa o voo autônomo seguindo rotas paralelas (lawnmower pattern). A câmera multiespectral dispara centenas de fotos georreferenciadas com GPS RTK (precisão de 2-3 cm).</p>
+  </div>
+  <div class="step">
+    <h4>Processamento Fotogramétrico</h4>
+    <p>Softwares como <strong>Pix4Dmapper</strong>, <strong>Agisoft Metashape</strong> ou <strong>OpenDroneMap</strong> (gratuito) alinham as fotos, geram nuvem de pontos 3D, e produzem ortomosaicos georreferenciados e Modelos Digitais de Superfície (MDS).</p>
+  </div>
+  <div class="step">
+    <h4>Geração de Mapas de Índices</h4>
+    <p>Os ortomosaicos multiespectrais alimentam o cálculo pixel-a-pixel de NDVI, NDRE e outros índices. O resultado é um mapa centimétrico de vigor, falhas de plantio, e variabilidade — importável diretamente no SIG e nos controladores das máquinas para aplicação de taxa variável.</p>
+  </div>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(232,163,23,0.15);">🚜</div>
+  <div class="content">
+    <h4>Drones de pulverização: o futuro já chegou</h4>
+    <p>Drones como o DJI Agras T40 carregam até 40 litros de calda e pulverizam 20 ha/hora com precisão GPS de centímetros. Combinados com mapas de índices, aplicam defensivo <strong>apenas nas manchas</strong> onde a praga foi detectada — reduzindo em até 90% o volume de agroquímico comparado à aplicação uniforme.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 7 ==================== -->
+<section id="s7">
+<div class="container">
+
+<h2><span class="num">07</span> Tutorial Prático: Classificação de Solo no QGIS</h2>
+<p class="section-lead">Passo-a-passo para classificar floresta, água, solo e cultura usando Sentinel-2 e o plugin SCP.</p>
+
+<div class="steps">
+  <div class="step">
+    <h4>Aquisição das Imagens Sentinel-2</h4>
+    <p>No QGIS, abra o plugin <strong>SCP → Download images → Sentinel-2</strong>. Cadastre-se no portal Copernicus (gratuito). Insira as coordenadas da propriedade e filtre as datas da safra desejada (ex: nov a mar).</p>
+  </div>
+  <div class="step">
+    <h4>Correção Atmosférica (DOS1)</h4>
+    <p>Em <strong>Preprocessing</strong>, ative "Apply DOS1 atmospheric correction". Isso remove o espalhamento causado por aerossóis e converte os números digitais brutos em valores reais de <strong>Reflectância de Superfície (BoA)</strong>.</p>
+  </div>
+  <div class="step">
+    <h4>Recorte (Clip) da Área da Fazenda</h4>
+    <p>Use <strong>Clip multiple rasters</strong> com os vértices da propriedade. Isso reduz o processamento em mais de 90% e foca a computação na fronteira produtiva.</p>
+  </div>
+  <div class="step">
+    <h4>Criação do Band Set</h4>
+    <p>Agrupe as bandas recortadas na ferramenta <strong>Band set</strong> em ordem numérica ascendente. Configure as propriedades de comprimento de onda para Sentinel-2, unificando os arquivos em uma estrutura matricial multidimensional.</p>
+  </div>
+  <div class="step">
+    <h4>Treinamento: Regiões de Interesse (ROIs)</h4>
+    <p>Crie um <strong>Training Input</strong> vetorial. Em composições RGB (ex: Falsa-Cor 3-7-10), desenhe polígonos de amostra para cada classe: <strong>Água (ID 1)</strong>, <strong>Construções (ID 2)</strong>, <strong>Vegetação (ID 3)</strong>, <strong>Solo Exposto (ID 4)</strong>.</p>
+  </div>
+  <div class="step">
+    <h4>Validação das Assinaturas Espectrais</h4>
+    <p>No painel <strong>Spectral Signature Plot</strong>, verifique se as curvas de cada classe estão bem separadas, especialmente no NIR. Use o coeficiente de <em>Jeffries-Matusita</em> para confirmar distância estatística suficiente.</p>
+  </div>
+  <div class="step">
+    <h4>Classificação: Maximum Likelihood</h4>
+    <p>Em <strong>Classification output</strong>, selecione o algoritmo <strong>Máxima Verossimilhança</strong>. O software analisa milhões de pixels e aloca cada um na classe mais provável. Resultado: mapa colorido com acurácia Kappa geralmente acima de 86%.</p>
+  </div>
+</div>
+
+<!-- Diagrama do fluxo -->
+<div class="illust-box">
+<svg viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="130" rx="8" fill="#0f1620"/>
+
+  <!-- Boxes do fluxo -->
+  <g font-size="9" font-weight="600" text-anchor="middle">
+    <rect x="20" y="35" width="85" height="55" rx="8" fill="rgba(30,111,160,0.15)" stroke="#1e6fa0" stroke-width="1"/>
+    <text x="62" y="58" fill="#5dbde8">Download</text>
+    <text x="62" y="72" fill="#5dbde8">Sentinel-2</text>
+
+    <text x="118" y="65" fill="#6e7681" font-size="14">→</text>
+
+    <rect x="132" y="35" width="85" height="55" rx="8" fill="rgba(232,163,23,0.1)" stroke="#e8a317" stroke-width="1"/>
+    <text x="174" y="58" fill="#e8a317">Correção</text>
+    <text x="174" y="72" fill="#e8a317">DOS1</text>
+
+    <text x="230" y="65" fill="#6e7681" font-size="14">→</text>
+
+    <rect x="244" y="35" width="85" height="55" rx="8" fill="rgba(139,148,158,0.1)" stroke="#8b949e" stroke-width="1"/>
+    <text x="286" y="58" fill="#8b949e">Clip +</text>
+    <text x="286" y="72" fill="#8b949e">Band Set</text>
+
+    <text x="342" y="65" fill="#6e7681" font-size="14">→</text>
+
+    <rect x="356" y="35" width="85" height="55" rx="8" fill="rgba(88,166,255,0.1)" stroke="#58a6ff" stroke-width="1"/>
+    <text x="398" y="58" fill="#58a6ff">ROIs +</text>
+    <text x="398" y="72" fill="#58a6ff">Amostras</text>
+
+    <text x="454" y="65" fill="#6e7681" font-size="14">→</text>
+
+    <rect x="468" y="35" width="95" height="55" rx="8" fill="rgba(74,124,40,0.1)" stroke="#4a7c28" stroke-width="1"/>
+    <text x="515" y="58" fill="#7cc242">Maximum</text>
+    <text x="515" y="72" fill="#7cc242">Likelihood</text>
+
+    <text x="576" y="65" fill="#6e7681" font-size="14">→</text>
+
+    <rect x="590" y="35" width="90" height="55" rx="8" fill="rgba(74,124,40,0.2)" stroke="#7cc242" stroke-width="2"/>
+    <text x="635" y="55" fill="#7cc242">🗺️ MAPA</text>
+    <text x="635" y="70" fill="#7cc242">DE USO</text>
+    <text x="635" y="82" fill="#7cc242" font-size="8">Kappa > 86%</text>
+  </g>
+
+  <text x="350" y="120" text-anchor="middle" fill="#6e7681" font-size="9">Fluxo completo: da imagem bruta ao mapa de cobertura do solo</text>
+</svg>
+<div class="caption">Figura 8 — Pipeline de classificação de uso do solo no QGIS com SCP</div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 8 ==================== -->
+<section id="s8">
+<div class="container">
+
+<h2><span class="num">08</span> Tutorial: Temperatura de Superfície (LST) com Landsat 8</h2>
+<p class="section-lead">Usando o "termômetro orbital" do Landsat para mapear estresse hídrico.</p>
+
+<p>O sensor <strong>TIRS</strong> do Landsat 8 mede a radiação termal emitida pela superfície. O cálculo converte isso em temperatura real, levando em conta a <strong>emissividade</strong> (ε) — a capacidade de cada material irradiar calor.</p>
+
+<h3>Valores de Emissividade</h3>
+<div class="dual">
+  <div class="card" style="border-left:4px solid #4a7c28;">
+    <h4>Cultura densa e saudável</h4>
+    <div class="formula-box" style="text-align:left;">ε = 0,98</div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">Superfície vegetal emite e dissipa calor com eficiência pela transpiração.</p>
+  </div>
+  <div class="card" style="border-left:4px solid #8b6914;">
+    <h4>Solo exposto / arado</h4>
+    <div class="formula-box" style="text-align:left;">ε = 0,93</div>
+    <p style="color:var(--text-muted);font-size:0.9rem;">Solo seco retém mais calor e apresenta temperatura de superfície mais alta.</p>
+  </div>
+</div>
+
+<h3>Etapas do Cálculo</h3>
+<div class="steps">
+  <div class="step">
+    <h4>Download e Correção DOS1 (Banda 10 — Termal)</h4>
+    <p>Repita o processo do tutorial anterior para baixar e corrigir as bandas Landsat 8. A Banda 10 (faixa termal) é convertida para uma unidade intermediária: <strong>Temperatura de Brilho no Satélite (T<sub>B</sub>)</strong>.</p>
+  </div>
+  <div class="step">
+    <h4>Construir a Matriz de Emissividade</h4>
+    <p>No SCP → <strong>Reclassification</strong>, use o mapa de cobertura previamente gerado para substituir cada classe por seu valor de ε (0,98 para vegetação, 0,93 para solo exposto, etc.).</p>
+  </div>
+  <div class="step">
+    <h4>Fórmula de Planck na Calculadora Raster</h4>
+    <p>Na <strong>Band Calc</strong> do QGIS, aplique a fórmula que combina T<sub>B</sub> + ε + λ (10,8 μm para Banda 10). Resultado em Kelvin.</p>
+  </div>
+  <div class="step">
+    <h4>Converter para °C e Aplicar Falsa-Cor</h4>
+    <p>Subtraia 273,15 para obter graus Celsius. Na simbologia, aplique um gradiente de cores: <strong style="color:#58a6ff;">azul/verde = evapotranspiração OK</strong> e <strong style="color:#e74c3c;">vermelho/laranja = estresse térmico</strong> (prioridade para irrigação).</p>
+  </div>
+</div>
+
+<!-- Diagrama LST -->
+<div class="illust-box">
+<svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="180" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#8b949e" font-size="11" font-weight="700" letter-spacing="2">MAPA LST — INTERPRETAÇÃO DE FALSA-COR</text>
+
+  <!-- Mapa simulado -->
+  <rect x="80" y="45" width="540" height="90" rx="6" fill="#1a3520"/>
+
+  <!-- Zonas frias (ok) -->
+  <ellipse cx="160" cy="75" rx="50" ry="30" fill="rgba(34,184,207,0.4)"/>
+  <ellipse cx="300" cy="85" rx="60" ry="28" fill="rgba(64,192,87,0.35)"/>
+  <ellipse cx="440" cy="70" rx="45" ry="25" fill="rgba(34,184,207,0.35)"/>
+
+  <!-- Zonas quentes (estresse) -->
+  <ellipse cx="230" cy="100" rx="30" ry="18" fill="rgba(231,76,60,0.5)"/>
+  <ellipse cx="520" cy="90" rx="40" ry="22" fill="rgba(231,76,60,0.6)"/>
+  <ellipse cx="540" cy="78" rx="25" ry="15" fill="rgba(244,197,66,0.4)"/>
+
+  <!-- Labels no mapa -->
+  <text x="160" y="78" text-anchor="middle" fill="#22b8cf" font-size="9" font-weight="700">22°C</text>
+  <text x="300" y="88" text-anchor="middle" fill="#40c057" font-size="9" font-weight="700">24°C</text>
+  <text x="230" y="104" text-anchor="middle" fill="#e74c3c" font-size="9" font-weight="700">38°C!</text>
+  <text x="520" y="94" text-anchor="middle" fill="#e74c3c" font-size="9" font-weight="700">41°C!</text>
+
+  <!-- Legenda -->
+  <g transform="translate(160, 155)" font-size="9">
+    <rect x="0" y="-8" width="16" height="10" rx="2" fill="rgba(34,184,207,0.5)"/>
+    <text x="22" y="0" fill="#22b8cf" font-weight="600">Irrigação OK — planta resfriada</text>
+
+    <rect x="250" y="-8" width="16" height="10" rx="2" fill="rgba(231,76,60,0.5)"/>
+    <text x="272" y="0" fill="#e74c3c" font-weight="600">ESTRESSE — pivô falhou ou seca</text>
+  </g>
+</svg>
+<div class="caption">Figura 9 — Mapa LST: zonas frias (irrigação normal) vs. zonas quentes (ação urgente)</div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 8B: GOOGLE EARTH ENGINE ==================== -->
+<section id="s8b">
+<div class="container">
+
+<h2><span class="num">08B</span> Google Earth Engine: Processamento em Nuvem</h2>
+<p class="section-lead">Quando sua fazenda tem 50.000 hectares e 10 anos de dados, processar no computador local não escala. O Google Earth Engine resolve isso.</p>
+
+<p>O <strong>Google Earth Engine (GEE)</strong> é uma plataforma de processamento geoespacial em nuvem que hospeda mais de 70 petabytes de dados de satélite — incluindo o acervo completo de Sentinel-2, Landsat, MODIS, ERA5 e centenas de outros datasets. Todo o processamento roda nos servidores do Google, eliminando a necessidade de baixar e armazenar imagens localmente.</p>
+
+<h3>Por Que Usar o GEE na Agricultura?</h3>
+<div class="card-grid">
+  <div class="card">
+    <h4>⚡ Velocidade</h4>
+    <p>Processar 10 anos de NDVI de uma fazenda de 10.000 ha leva <strong>segundos</strong> no GEE. No QGIS local, levaria horas ou dias de download + processamento.</p>
+  </div>
+  <div class="card">
+    <h4>📦 Zero Download</h4>
+    <p>As imagens já estão na nuvem. Você escreve o código, o servidor processa e retorna apenas o resultado (mapa, gráfico, CSV). Economia brutal de banda e disco.</p>
+  </div>
+  <div class="card">
+    <h4>📈 Séries Temporais</h4>
+    <p>Análise multitemporal nativa: gere a curva de NDVI de cada talhão ao longo de 5 safras consecutivas para detectar tendências de degradação ou melhoria.</p>
+  </div>
+  <div class="card">
+    <h4>🤖 ML Integrado</h4>
+    <p>Algoritmos de classificação (Random Forest, SVM, CART) rodam direto na plataforma. Treine classificadores de uso do solo com milhões de pixels sem instalar nada.</p>
+  </div>
+</div>
+
+<h3>Exemplo de Código: NDVI Temporal de uma Fazenda</h3>
+<div class="info-box">
+  <div class="icon" style="background:rgba(232,163,23,0.15);">💻</div>
+  <div class="content">
+    <h4>JavaScript no Code Editor do GEE</h4>
+    <p>O GEE usa JavaScript (ou Python via API). O fluxo básico é: definir a geometria da fazenda → filtrar a coleção de imagens por data e nuvens → calcular o índice → reduzir por média da região → plotar o gráfico temporal.</p>
+  </div>
+</div>
+
+<div class="formula-box">
+  <span class="label">Pseudocódigo — Série Temporal de NDVI</span>
+  1. var fazenda = ee.Geometry.Polygon([coordenadas])<br>
+  2. var sentinel = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;.filterBounds(fazenda).filterDate('2024-09','2025-03')<br>
+  &nbsp;&nbsp;&nbsp;&nbsp;.filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20))<br>
+  3. var ndvi = sentinel.map(img → img.normalizedDifference(['B8','B4']))<br>
+  4. ui.Chart → série temporal do NDVI médio por semana
+</div>
+
+<h3>Outros Datasets Essenciais no GEE para Agro</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Dataset</th><th>Resolução</th><th>Uso Agrícola</th></tr>
+</thead>
+<tbody>
+<tr><td>Sentinel-2 SR Harmonized</td><td>10 m / 5 dias</td><td>NDVI, EVI, NDWI, classificação de uso do solo</td></tr>
+<tr><td>Landsat 8/9 Level-2</td><td>30 m / 8 dias</td><td>LST, evapotranspiração, análise histórica desde 1972</td></tr>
+<tr><td>MODIS (MOD13Q1)</td><td>250 m / 16 dias</td><td>Monitoramento continental de safra, índices de vegetação em larga escala</td></tr>
+<tr><td>ERA5-Land (ECMWF)</td><td>9 km / horário</td><td>Temperatura, precipitação, radiação, vento — dados climáticos reanalisados globais</td></tr>
+<tr><td>SRTM / ALOS DEM</td><td>30 m / estático</td><td>Modelo Digital de Elevação: declividade, escoamento, zonas de alagamento</td></tr>
+<tr><td>CHIRPS (Precipitação)</td><td>5 km / diário</td><td>Estimativa de chuva por satélite para áreas sem estações pluviométricas</td></tr>
+<tr><td>SoilGrids 2.0</td><td>250 m / estático</td><td>Mapas globais de propriedades do solo: textura, pH, carbono orgânico, CTC</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(74,124,40,0.15);">🆓</div>
+  <div class="content">
+    <h4>Acesso gratuito</h4>
+    <p>O Google Earth Engine é <strong>gratuito para uso acadêmico, pesquisa e educação</strong>. Para uso comercial, existe o Earth Engine for Commercial (pago). Cadastre-se em <em>earthengine.google.com</em> com uma conta Google.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 9 ==================== -->
+<section id="s9">
+<div class="container">
+
+<h2><span class="num">09</span> Caso Real: Combate à Ferrugem Asiática da Soja</h2>
+<p class="section-lead">O pior inimigo da soja brasileira — e como satélites transformaram o combate de reativo para preditivo.</p>
+
+<div class="stats-row">
+  <div class="stat-item">
+    <div class="highlight-num">US$ 2 bi</div>
+    <div class="highlight-label">Perdas anuais globais</div>
+  </div>
+  <div class="stat-item">
+    <div class="highlight-num">90%</div>
+    <div class="highlight-label">Campos dizimados em 2001-02</div>
+  </div>
+  <div class="stat-item">
+    <div class="highlight-num">70 dias</div>
+    <div class="highlight-label">Antecipação preditiva</div>
+  </div>
+  <div class="stat-item">
+    <div class="highlight-num">0,42 Mg/ha</div>
+    <div class="highlight-label">Erro marginal do modelo</div>
+  </div>
+</div>
+
+<h3>O Problema: Calendarização Cega</h3>
+<p>No manejo convencional, fungicidas eram aplicados em datas fixas, independente de haver esporos em campo. Resultado: desperdício financeiro, resistência genética do fungo acelerada e eliminação de insetos benéficos que faziam controle biológico natural.</p>
+
+<h3>A Solução: Predição por Satélite + Agrometeorologia</h3>
+
+<!-- Diagrama: Fluxo preditivo -->
+<div class="illust-box">
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="260" rx="8" fill="#0f1620"/>
+  <text x="350" y="25" text-anchor="middle" fill="#e8a317" font-size="11" font-weight="700" letter-spacing="2">MODELO PREDITIVO — FERRUGEM ASIÁTICA</text>
+
+  <!-- Inputs -->
+  <rect x="30" y="55" width="120" height="50" rx="8" fill="rgba(74,124,40,0.15)" stroke="#4a7c28" stroke-width="1"/>
+  <text x="90" y="78" text-anchor="middle" fill="#7cc242" font-size="10" font-weight="700">NDVI + NDMI</text>
+  <text x="90" y="92" text-anchor="middle" fill="#6e7681" font-size="8">Índices vegetação</text>
+
+  <rect x="30" y="120" width="120" height="50" rx="8" fill="rgba(192,57,43,0.15)" stroke="#c0392b" stroke-width="1"/>
+  <text x="90" y="143" text-anchor="middle" fill="#f87171" font-size="10" font-weight="700">LST (Temp.)</text>
+  <text x="90" y="157" text-anchor="middle" fill="#6e7681" font-size="8">Temp. do dossel</text>
+
+  <rect x="30" y="185" width="120" height="50" rx="8" fill="rgba(88,166,255,0.1)" stroke="#58a6ff" stroke-width="1"/>
+  <text x="90" y="208" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">VPD + Chuva</text>
+  <text x="90" y="222" text-anchor="middle" fill="#6e7681" font-size="8">Estações meteo</text>
+
+  <!-- Setas -->
+  <line x1="155" y1="80" x2="240" y2="130" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="155" y1="145" x2="240" y2="140" stroke="#30363d" stroke-width="1.5"/>
+  <line x1="155" y1="210" x2="240" y2="155" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- ML Box -->
+  <rect x="245" y="105" width="160" height="65" rx="10" fill="rgba(232,163,23,0.1)" stroke="#e8a317" stroke-width="2"/>
+  <text x="325" y="130" text-anchor="middle" fill="#e8a317" font-size="11" font-weight="700">🤖 Machine Learning</text>
+  <text x="325" y="148" text-anchor="middle" fill="#6e7681" font-size="9">Cruzamento radiométrico</text>
+  <text x="325" y="161" text-anchor="middle" fill="#6e7681" font-size="9">+ dados climáticos</text>
+
+  <!-- Seta saída -->
+  <line x1="410" y1="137" x2="480" y2="137" stroke="#e8a317" stroke-width="2" marker-end="url(#arrowY)"/>
+  <defs><marker id="arrowY" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#e8a317"/></marker></defs>
+
+  <!-- Output -->
+  <rect x="485" y="65" width="185" height="145" rx="10" fill="rgba(74,124,40,0.1)" stroke="#7cc242" stroke-width="2"/>
+  <text x="577" y="90" text-anchor="middle" fill="#7cc242" font-size="11" font-weight="700">RESULTADO</text>
+  <text x="577" y="112" text-anchor="middle" fill="#e6edf3" font-size="10">⏱️ Previsão 70 dias antes</text>
+  <text x="577" y="132" text-anchor="middle" fill="#e6edf3" font-size="10">🎯 Zonas de risco mapeadas</text>
+  <text x="577" y="152" text-anchor="middle" fill="#e6edf3" font-size="10">💰 Pulverização localizada</text>
+  <text x="577" y="172" text-anchor="middle" fill="#e6edf3" font-size="10">🐛 Microbioma preservado</text>
+  <text x="577" y="196" text-anchor="middle" fill="#7cc242" font-size="9" font-weight="700">Erro: apenas 0,42 Mg/ha</text>
+</svg>
+<div class="caption">Figura 10 — Modelo preditivo integra dados de satélite + agrometeorologia para antecipar a ferrugem</div>
+</div>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(74,124,40,0.15);">🎯</div>
+  <div class="content">
+    <h4>Manejo por Zonas (Management Zones)</h4>
+    <p>Em vez de pulverizar a fazenda inteira, as aeronaves são engajadas <strong>exclusivamente sobre as microrregiões</strong> onde a análise de satélite apontou o foco latente da doença. Resultado: menos químico, menos custo, menos resistência do fungo, mais biodiversidade.</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- ==================== SEÇÃO 10 ==================== -->
+<section id="s10">
+<div class="container">
+
+<h2><span class="num">10</span> O Impacto Econômico Decisivo</h2>
+<p class="section-lead">ROI, logística e a guerra invisível do armazenamento de grãos.</p>
+
+<h3>Viabilidade Financeira Comprovada</h3>
+<p>Estudos em propriedades de ~500 hectares no Mato Grosso do Sul comprovaram: a agricultura de precisão gera redução significativa nos custos com insumos químicos combinada com incrementos de produtividade por hectare. O investimento total (drones, sensores, software de mapeamento hiperespectral) atinge o <strong>payback integral em aproximadamente 6 anos</strong>. Em propriedades maiores, esse prazo se comprime ainda mais.</p>
+
+<div class="card-grid">
+  <div class="card" style="border-top:3px solid #7cc242;">
+    <span class="tag tag-earth">Produtividade</span>
+    <h4>Mais grãos por hectare</h4>
+    <p>Manejo localizado otimiza insumos exatamente onde a planta precisa, elevando o rendimento da lavoura.</p>
+  </div>
+  <div class="card" style="border-top:3px solid #e8a317;">
+    <span class="tag tag-sun">Economia</span>
+    <h4>Menos desperdício</h4>
+    <p>Pulverização direcionada, irrigação por zona e manejo variável reduzem drasticamente os dispêndios operacionais.</p>
+  </div>
+  <div class="card" style="border-top:3px solid #58a6ff;">
+    <span class="tag tag-wind">Sustentabilidade</span>
+    <h4>Produzir sem desmatar</h4>
+    <p>Otimizar micro-parcelas com baixa aptidão natural permite escalar produção sem avançar sobre fronteiras florestais.</p>
+  </div>
+</div>
+
+<h3>O Gargalo Logístico e o Papel dos Satélites</h3>
+<p>Em Mato Grosso, a infraestrutura de armazenagem comporta apenas cerca de <strong>50% do volume colhido</strong>. Sem poder estocar, o produtor é forçado a vender na baixa — e as tradings aproveitam o estrangulamento para desvalorizar a tonelagem.</p>
+
+<div class="info-box">
+  <div class="icon" style="background:rgba(232,163,23,0.15);">📡</div>
+  <div class="content">
+    <h4>Como o Satélite Resolve Isso?</h4>
+    <p>Plataformas como o Sentinel-1 (SAR) modelam os fluxos de maturação e secagem das culturas com meses de antecedência. O agricultor sabe <strong>exatamente em qual semana</strong> a colheita se deflagrará em cada talhão — e pode orquestrar logística, contratar frota, negociar no mercado futuro e garantir espaço em cooperativas armazenadoras <strong>antes que o gargalo aconteça</strong>.</p>
+  </div>
+</div>
+
+<!-- Diagrama resumo final -->
+<div class="illust-box">
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="300" rx="8" fill="#0f1620"/>
+  <text x="350" y="28" text-anchor="middle" fill="#f4c542" font-size="13" font-weight="700" letter-spacing="2">ECOSSISTEMA COMPLETO — VISÃO GERAL</text>
+
+  <!-- Centro: Fazenda -->
+  <circle cx="350" cy="155" r="55" fill="rgba(74,124,40,0.15)" stroke="#4a7c28" stroke-width="2"/>
+  <text x="350" y="148" text-anchor="middle" fill="#7cc242" font-size="12" font-weight="700">🌾 FAZENDA</text>
+  <text x="350" y="165" text-anchor="middle" fill="#6e7681" font-size="9">Decisão inteligente</text>
+
+  <!-- Solo -->
+  <circle cx="130" cy="100" r="38" fill="rgba(139,105,20,0.15)" stroke="#8b6914" stroke-width="1.5"/>
+  <text x="130" y="96" text-anchor="middle" fill="#c9a84c" font-size="10" font-weight="700">🏔️ SOLO</text>
+  <text x="130" y="110" text-anchor="middle" fill="#6e7681" font-size="8">Umidade, nutrientes</text>
+  <line x1="168" y1="112" x2="295" y2="140" stroke="#8b6914" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Água -->
+  <circle cx="130" cy="220" r="38" fill="rgba(30,111,160,0.15)" stroke="#1e6fa0" stroke-width="1.5"/>
+  <text x="130" y="216" text-anchor="middle" fill="#5dbde8" font-size="10" font-weight="700">💧 ÁGUA</text>
+  <text x="130" y="230" text-anchor="middle" fill="#6e7681" font-size="8">Irrigação, estresse</text>
+  <line x1="168" y1="208" x2="295" y2="168" stroke="#1e6fa0" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Ar -->
+  <circle cx="570" cy="100" r="38" fill="rgba(88,166,255,0.1)" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="570" y="96" text-anchor="middle" fill="#58a6ff" font-size="10" font-weight="700">🌤️ AR</text>
+  <text x="570" y="110" text-anchor="middle" fill="#6e7681" font-size="8">Clima, VPD, temp.</text>
+  <line x1="532" y1="112" x2="405" y2="140" stroke="#58a6ff" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Vento -->
+  <circle cx="570" cy="220" r="38" fill="rgba(139,148,158,0.1)" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="570" y="216" text-anchor="middle" fill="#8b949e" font-size="10" font-weight="700">🌬️ VENTO</text>
+  <text x="570" y="230" text-anchor="middle" fill="#6e7681" font-size="8">Acamamento, esporos</text>
+  <line x1="532" y1="208" x2="405" y2="168" stroke="#8b949e" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Satélite (topo) -->
+  <g transform="translate(350,50)">
+    <rect x="-10" y="-6" width="20" height="12" rx="3" fill="#e8a317" stroke="#f4c542" stroke-width="1"/>
+    <rect x="-34" y="-3" width="22" height="6" rx="1" fill="#2b5f8e"/>
+    <rect x="14" y="-3" width="22" height="6" rx="1" fill="#2b5f8e"/>
+  </g>
+  <text x="350" y="73" text-anchor="middle" fill="#e8a317" font-size="9" font-weight="700">SATÉLITES + GEOPROCESSAMENTO</text>
+  <line x1="350" y1="78" x2="350" y2="98" stroke="#e8a317" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Resultados (baixo) -->
+  <g transform="translate(200, 268)" font-size="9" font-weight="600" text-anchor="middle">
+    <rect x="0" y="-14" width="90" height="22" rx="4" fill="rgba(74,124,40,0.2)"/>
+    <text x="45" y="1" fill="#7cc242">+ Produtividade</text>
+
+    <rect x="105" y="-14" width="90" height="22" rx="4" fill="rgba(232,163,23,0.15)"/>
+    <text x="150" y="1" fill="#e8a317">− Custos</text>
+
+    <rect x="210" y="-14" width="100" height="22" rx="4" fill="rgba(88,166,255,0.1)"/>
+    <text x="260" y="1" fill="#58a6ff">Sustentabilidade</text>
+  </g>
+</svg>
+<div class="caption">Figura 11 — Visão geral: Solo, Água, Ar e Vento monitorados por satélite → decisões inteligentes → resultados</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+  <p>Tutorial Didático — Sensoriamento Remoto e Sistema Terra na Agricultura de Precisão</p>
+  <p style="margin-top:0.5rem;">Baseado em pesquisas da Embrapa, INPE, Aprosoja e literatura científica de sensoriamento remoto agrícola.</p>
+</footer>
+
+</body>
+</html>
